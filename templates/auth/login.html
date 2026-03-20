@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisaanly - Login</title>
+
+<style>
+    /* FULL BACKGROUND */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: url('https://images.pexels.com/photos/2991167/pexels-photo-2991167.jpeg') no-repeat center center/cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    /* DARK BLUR OVERLAY */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 50, 0, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: -1;
+    }
+
+    /* MAIN WHITE CARD */
+    .container {
+        width: 85%;
+        max-width: 1000px;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        display: flex;
+        animation: fadeIn 0.8s ease;
+    }
+
+    /* LEFT SIDE (FORM) */
+    .left {
+        width: 50%;
+        padding: 50px;
+    }
+
+    h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #084c21;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 500;
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 20px;
+        border: 1px solid #cbd5c1;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    input:focus {
+        border-color: #0a8a3a;
+        outline: none;
+        box-shadow: 0 0 5px rgba(10,138,58,0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        background: #0b6623;
+        color: white;
+        font-size: 17px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    button:hover {
+        background: #09541c;
+    }
+
+    .link-text {
+        text-align: center;
+        margin-top: 15px;
+        color: #444;
+        font-size: 14px;
+    }
+
+    .link-text a {
+        color: #0b6623;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    /* RIGHT SIDE (STICKER AREA) */
+    .right {
+        width: 50%;
+        background: #0b6623;
+        color: white;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+    }
+
+    .right img {
+        width: 260px;
+        margin-top: 40px;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+
+    .right h3 {
+        font-size: 24px;
+        margin-top: 20px;
+        font-weight: 700;
+    }
+
+    .right p {
+        font-size: 15px;
+        margin-top: 10px;
+        opacity: 0.9;
+    }
+
+    /* FLASH MESSAGE */
+    .flash {
+        background: #ffe0e0;
+        color: #b00000;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+        .container {
+            flex-direction: column;
+        }
+        .left, .right {
+            width: 100%;
+        }
+        .right img {
+            width: 55%;
+        }
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding: 14px;                 /* same as other inputs */
+    padding-right: 45px;           /* only extra space for the eye */
+    border-radius: 10px;
+    border: 1px solid #cbd5c1;
+    font-size: 15px;
+    box-sizing: border-box;        /* keep size equal */
+    height: 50px;                  /* FIX: same height always */
+}
+
+.eye-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 20px;
+    color: #0b6623;
+}
+
+
+
+</style>
+
+</head>
+<script>
+function toggleLoginPassword() {
+    const pw = document.getElementById("login_password");
+    pw.type = pw.type === "password" ? "text" : "password";
+}
+</script>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <h2>Log In</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category,msg in messages %}
+                <div class="flash">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Your Email</label>
+            <input type="text" name="username" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <div class="password-wrapper">
+    <input type="password" id="login_password" name="password" placeholder="Enter password" required>
+    <span class="eye-icon" onclick="toggleLoginPassword()">👁️</span>
+</div>
+
+            <button type="submit">Log In</button>
+        </form>
+
+        <p class="link-text">Don't have an account?
+            <a href="{{ url_for('register') }}">Sign Up</a>
+        </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+        <img src="https://cdn-icons-png.flaticon.com/256/8532/8532606.png" alt="Farmer Sticker">
+        <h3>Get the Best Premium Services</h3>
+        <p>Kisaanly brings smart tools, crop advice & best farming guides.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

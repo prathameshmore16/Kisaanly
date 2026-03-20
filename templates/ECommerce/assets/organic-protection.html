@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kissaanly — Organic Crop Protection</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2e8b57;
+      --accent-light:#e6f7ef;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111}
+
+    /* Header */
+    .topbar{
+      background:var(--card);
+      padding:18px 28px;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      border-bottom:1px solid #e6e9ee;
+    }
+    .logo{
+      font-weight:700;
+      color:var(--accent);
+      font-size:20px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .search{
+      flex:1;
+      display:flex;
+      gap:8px;
+    }
+    .search input{
+      flex:1;
+      padding:10px 14px;
+      border:1px solid #e2e6ef;
+      border-radius:8px;
+    }
+    .search button{
+      padding:10px 14px;
+      background:var(--accent);
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .top-actions{display:flex;gap:12px}
+    .top-actions a{text-decoration:none;color:var(--muted)}
+    .top-actions a:hover{color:var(--accent)}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+    .breadcrumb{color:var(--muted);margin-bottom:12px}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:20px}
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 6px 18px rgba(20,30,60,0.04);
+    }
+
+    /* Filters */
+    .filters h3{margin:0 0 12px 0}
+    .filter-group{margin-bottom:14px}
+    .filter-group label{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .filter-group label:hover{background:var(--accent-light)}
+    .filter-group input[type=range]{width:100%}
+
+    /* Products */
+    .products-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+      gap:12px;
+    }
+    .sort-select{
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid #e2e6ef;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+      gap:16px;
+    }
+
+    .product{
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      border:1px solid #eef2f6;
+    }
+    .product:hover{box-shadow:0 4px 12px rgba(46,139,87,0.15)}
+    .product .media{
+      height:170px;
+      background:#f2f4f7;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .product img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+    }
+    .product .body{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .product .title{font-weight:600;font-size:14px}
+    .product .meta{font-size:13px;color:var(--muted)}
+    .product .price{font-weight:700;color:var(--accent)}
+
+    .btn{padding:8px 10px;border-radius:8px;font-weight:500;cursor:pointer}
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+      border:none;
+    }
+    .btn-primary:hover{background:#226a41}
+
+    /* Pagination */
+    .pagination{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:18px;
+    }
+    .page-btn{
+      padding:8px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ee;
+      background:white;
+      cursor:pointer;
+    }
+    .page-btn:hover{background:var(--accent-light);border-color:var(--accent)}
+
+    @media(max-width:900px){
+      .layout{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <i class="fa-solid fa-shield-heart"></i> Kissaanly
+  </div>
+
+  <div class="search">
+    <input id="q" placeholder="Search organic protection, neem oil, bio solutions...">
+    <button onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="top-actions">
+    <a href="#">Sell on Kissaanly</a>
+    <a href="#"><i class="fa-regular fa-heart"></i></a>
+    <a href="#"><i class="fa-regular fa-user"></i></a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">Home / Products / <strong>Organic Protection</strong></div>
+
+  <div class="layout">
+
+    <!-- Filters -->
+    <aside class="filters card">
+      <h3>Filters</h3>
+
+      <div class="filter-group">
+        <label><input type="checkbox" class="filter" value="neem" checked onchange="filterProducts()"> Neem Oil</label>
+        <label><input type="checkbox" class="filter" value="biofungicide" onchange="filterProducts()"> Bio Fungicide</label>
+        <label><input type="checkbox" class="filter" value="biopesticide" onchange="filterProducts()"> Bio Pesticide</label>
+        <label><input type="checkbox" class="filter" value="plant" onchange="filterProducts()"> Plant Protectants</label>
+      </div>
+
+      <h4 style="margin:0 0 8px 0">Price Range</h4>
+      <input type="range" id="priceRange" min="0" max="2500" value="750" oninput="updatePrice(this.value)">
+      <div style="font-size:13px;color:var(--muted);margin-top:6px">
+        Under ₹ <span id="priceVal">750</span>
+      </div>
+    </aside>
+
+    <!-- Products -->
+    <section>
+      <div class="products-top">
+        <div><strong>Organic Protection</strong> — <span id="productCount">36</span> products</div>
+
+        <select id="sort" class="sort-select" onchange="renderProducts()">
+          <option value="popular">Most Popular</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="pagination" class="pagination"></div>
+
+    </section>
+
+  </div>
+</main>
+
+<script>
+const PRODUCTS = [
+
+  {id:501, title:'Neem Oil — 1 L', meta:'Cold pressed', price:260, vendor:'NeemPro', img:'https://picsum.photos/seed/neem1/400/300', category:'neem'},
+  {id:502, title:'Neem Oil — 500 ml', meta:'Organic certified', price:150, vendor:'PureNeem', img:'https://picsum.photos/seed/neem2/400/300', category:'neem'},
+
+  {id:503, title:'Trichoderma Bio Fungicide — 1 kg', meta:'Controls fungi naturally', price:280, vendor:'BioGrow', img:'https://picsum.photos/seed/biofungicide1/400/300', category:'biofungicide'},
+  {id:504, title:'Pseudomonas Fluorescens — 1 L', meta:'Bacterial bio fungicide', price:320, vendor:'AgriSafe', img:'https://picsum.photos/seed/biofungicide2/400/300', category:'biofungicide'},
+
+  {id:505, title:'Beauveria Bassiana — 1 L', meta:'Bio pesticide', price:300, vendor:'BioShield', img:'https://picsum.photos/seed/biopest1/400/300', category:'biopesticide'},
+  {id:506, title:'Metarhizium Anisopliae — 500 ml', meta:'Organic pest control', price:180, vendor:'EcoGuard', img:'https://picsum.photos/seed/biopest2/400/300', category:'biopesticide'},
+
+  {id:507, title:'Plant Protector — 1 L', meta:'Organic immunity booster', price:220, vendor:'GreenSafe', img:'https://picsum.photos/seed/plant1/400/300', category:'plant'},
+  {id:508, title:'Organic Shield Spray — 500 ml', meta:'Multi-disease protection', price:240, vendor:'ShieldPro', img:'https://picsum.photos/seed/plant2/400/300', category:'plant'},
+  
+  {id:509, title:'Neem Cake Powder — 2 kg', meta:'Pest repellent soil mix', price:180, vendor:'NeemFresh', img:'https://picsum.photos/seed/neem3/400/300', category:'neem'},
+  {id:510, title:'Organic Fungus Guard — 250 ml', meta:'Natural protection', price:130, vendor:'FungiStop', img:'https://picsum.photos/seed/fungus1/400/300', category:'biofungicide'}
+
+];
+
+let perPage=12, currentPage=1, filtered=PRODUCTS.slice();
+
+function updatePrice(v){ document.getElementById('priceVal').textContent=v; filterProducts(); }
+function doSearch(){ filterProducts(); }
+
+function filterProducts(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const maxPrice=parseInt(document.getElementById('priceRange').value);
+  const selected=[...document.querySelectorAll('.filter:checked')].map(x=>x.value);
+
+  filtered=PRODUCTS.filter(p =>
+    (!q || p.title.toLowerCase().includes(q) || p.vendor.toLowerCase().includes(q)) &&
+    p.price <= maxPrice &&
+    selected.includes(p.category)
+  );
+
+  document.getElementById('productCount').textContent = filtered.length;
+  currentPage=1;
+  renderProducts();
+}
+
+function renderProducts(){
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+
+  const sort=document.getElementById('sort').value;
+  let items=filtered.slice();
+
+  if(sort==='price-asc') items.sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') items.sort((a,b)=>b.price-a.price);
+
+  const start=(currentPage-1)*perPage;
+  const pageItems=items.slice(start,start+perPage);
+
+  pageItems.forEach(p=>{
+    const el=document.createElement('article');
+    el.className='product card';
+    el.innerHTML=`
+      <div class="media"><img src="${p.img}" alt="${p.title}"></div>
+      <div class="body">
+        <div class="title">${p.title}</div>
+        <div class="meta">${p.meta} • <small>${p.vendor}</small></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="price">₹ ${p.price}</div>
+          <button class="btn btn-primary">Add</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+
+  renderPagination(items.length);
+}
+
+function renderPagination(total){
+  const pages=Math.ceil(total/perPage);
+  const el=document.getElementById('pagination');
+  el.innerHTML='';
+
+  for(let i=1;i<=pages;i++){
+    const b=document.createElement('button');
+    b.className='page-btn';
+    b.textContent=i;
+    if(i===currentPage) b.style.background='var(--accent-light)';
+    b.onclick=()=>{currentPage=i;renderProducts();}
+    el.appendChild(b);
+  }
+}
+
+filterProducts();
+</script>
+<script>
+function addToCart(id){
+    fetch(`/cart/add/${id}`, {
+        method: "POST"
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert("Added to cart!");
+    })
+    .catch(err => console.error("Error adding to cart:", err));
+}
+</script>
+
+</body>
+</html>

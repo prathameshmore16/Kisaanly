@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kissaanly — Equipments</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2e8b57;
+      --accent-light:#e6f7ef;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111}
+
+    /* Header */
+    .topbar{background:var(--card);padding:18px 28px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #e6e9ee}
+    .logo{font-weight:700;color:var(--accent);font-size:20px;display:flex;gap:10px;align-items:center}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 14px;border:1px solid #e2e6ef;border-radius:8px}
+    .search button{padding:10px 14px;background:var(--accent);color:white;border:none;border-radius:8px;cursor:pointer}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .top-actions a{color:var(--muted);text-decoration:none}
+    .top-actions a:hover{color:var(--accent)}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+    .breadcrumb{color:var(--muted);margin-bottom:12px}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(20,30,60,0.04)}
+
+    /* Filters */
+    .filters h3{margin:0 0 12px 0}
+    .filter-group{margin-bottom:14px}
+    .filter-group label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+    .filter-group label:hover{background:var(--accent-light)}
+    .filter-group input[type=range]{width:100%}
+
+    /* Products */
+    .products-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .sort-select{padding:8px 10px;border-radius:8px;border:1px solid #e2e6ef}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #eef2f6}
+    .product:hover{box-shadow:0 4px 12px rgba(46,139,87,0.15);}
+    .product .media{height:180px;background:#f2f4f7;display:flex;align-items:center;justify-content:center}
+    .product img{max-width:100%;max-height:100%;object-fit:contain}
+    .product .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .product .title{font-weight:600;font-size:14px}
+    .product .meta{color:var(--muted);font-size:13px}
+    .product .price{font-weight:700;color:var(--accent)}
+
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:500;}
+    .btn-primary{background:var(--accent);color:white;border:none;}
+    .btn-primary:hover{background:#226a41}
+
+    /* Pagination */
+    .pagination{display:flex;gap:8px;justify-content:center;margin-top:18px}
+    .page-btn{padding:8px 12px;border-radius:8px;border:1px solid #e6e9ee;background:white;cursor:pointer}
+    .page-btn:hover{background:var(--accent-light);border-color:var(--accent)}
+  </style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><i class="fa-solid fa-tractor"></i> Kissaanly</div>
+
+  <div class="search">
+    <input id="q" placeholder="Search equipment, machines...">
+    <button onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="top-actions">
+    <a href="#">Sell on Kissaanly</a>
+    <a href="#"><i class="fa-regular fa-heart"></i></a>
+    <a href="#"><i class="fa-regular fa-user"></i></a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">Home / Products / <strong>Equipment</strong></div>
+
+  <div class="layout">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filters card">
+      <h3>Filters</h3>
+
+      <div class="filter-group">
+        <label><input type="checkbox" class="filter" value="tractor" checked onchange="filterProducts()"> Tractor</label>
+        <label><input type="checkbox" class="filter" value="sprayer" onchange="filterProducts()"> Sprayer</label>
+        <label><input type="checkbox" class="filter" value="tiller" onchange="filterProducts()"> Tiller</label>
+        <label><input type="checkbox" class="filter" value="tools" onchange="filterProducts()"> Tools</label>
+      </div>
+
+      <h4 style="margin:0 0 8px 0">Price Range</h4>
+      <input type="range" id="priceRange" min="0" max="200000" value="60000"
+             oninput="updatePrice(this.value)">
+      <div style="font-size:13px;color:var(--muted);margin-top:6px">
+        Under ₹ <span id="priceVal">60000</span>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS SECTION -->
+    <section>
+      <div class="products-top">
+        <div><strong>Equipment</strong> — <span id="productCount">48</span> products</div>
+
+        <select id="sort" class="sort-select" onchange="renderProducts()">
+          <option value="popular">Most Popular</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+const PRODUCTS = [
+  {id:201, title:'Mahindra Mini Tractor 25HP', meta:'25 HP', price:480000, vendor:'Mahindra', img:'https://picsum.photos/seed/tractor1/400/300', category:'tractor'},
+  {id:202, title:'Power Tiller 7HP', meta:'7 HP', price:62000, vendor:'Greaves', img:'https://picsum.photos/seed/tiller1/400/300', category:'tiller'},
+  {id:203, title:'16L Battery Sprayer', meta:'16 L', price:3800, vendor:'FarmKing', img:'https://picsum.photos/seed/sprayer1/400/300', category:'sprayer'},
+  {id:204, title:'Brush Cutter 2.5HP', meta:'2.5 HP', price:12000, vendor:'KisanKraft', img:'https://picsum.photos/seed/cutter1/400/300', category:'tools'},
+  {id:205, title:'Diesel Rotavator', meta:'Multi Soil Use', price:85000, vendor:'AgroTech', img:'https://picsum.photos/seed/rotavator/400/300', category:'tiller'},
+  {id:206, title:'Heavy Duty Tractor 45HP', meta:'45 HP', price:720000, vendor:'Swaraj', img:'https://picsum.photos/seed/tractor2/400/300', category:'tractor'},
+  {id:207, title:'Knapsack Sprayer', meta:'Manual', price:1800, vendor:'SprayPro', img:'https://picsum.photos/seed/sprayer2/400/300', category:'sprayer'},
+  {id:208, title:'Seed Drill Machine', meta:'Multi Crop', price:35000, vendor:'FieldMaster', img:'https://picsum.photos/seed/drill/400/300', category:'tools'},
+  {id:209, title:'Mini Power Tiller 3HP', meta:'3 HP', price:38000, vendor:'GrowTech', img:'https://picsum.photos/seed/tiller3/400/300', category:'tiller'},
+  {id:210, title:'Electric Sprayer Pro', meta:'Cordless', price:6200, vendor:'SprayX', img:'https://picsum.photos/seed/sprayer3/400/300', category:'sprayer'},
+  {id:211, title:'Hydraulic Reversible Plough', meta:'2 furrow', price:68000, vendor:'FarmPlough', img:'https://picsum.photos/seed/plough/400/300', category:'tools'},
+  {id:212, title:'Mini Tractor 18HP', meta:'18 HP', price:320000, vendor:'VST', img:'https://picsum.photos/seed/tractor3/400/300', category:'tractor'}
+];
+
+let perPage = 12, currentPage = 1, filtered = PRODUCTS.slice();
+
+function updatePrice(v){ document.getElementById('priceVal').textContent = v; filterProducts(); }
+function doSearch(){ filterProducts(); }
+
+function filterProducts(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const maxPrice = parseInt(document.getElementById('priceRange').value);
+  const selected = [...document.querySelectorAll('.filter:checked')].map(x => x.value);
+
+  filtered = PRODUCTS.filter(p =>
+    (!q || p.title.toLowerCase().includes(q) || p.vendor.toLowerCase().includes(q)) &&
+    p.price <= maxPrice &&
+    selected.includes(p.category)
+  );
+
+  document.getElementById('productCount').textContent = filtered.length;
+  currentPage = 1;
+  renderProducts();
+}
+
+function renderProducts(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  let items = filtered.slice();
+  const sort = document.getElementById('sort').value;
+
+  if(sort === 'price-asc') items.sort((a,b)=>a.price-b.price);
+  if(sort === 'price-desc') items.sort((a,b)=>b.price-a.price);
+
+  const start = (currentPage - 1) * perPage;
+  const pageItems = items.slice(start, start + perPage);
+
+  pageItems.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='product card';
+    card.innerHTML=`
+      <div class="media"><img src="${p.img}" loading="lazy"></div>
+      <div class="body">
+        <div class="title">${p.title}</div>
+        <div class="meta">${p.meta} • <small>${p.vendor}</small></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="price">₹ ${p.price}</div>
+<button class="btn btn-primary" onclick="addToCart(${p.id})">Add</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  renderPagination(items.length);
+}
+
+function renderPagination(total){
+  const pages = Math.ceil(total / perPage);
+  const el = document.getElementById('pagination');
+  el.innerHTML='';
+
+  for(let i=1;i<=pages;i++){
+    const b=document.createElement('button');
+    b.className='page-btn';
+    b.textContent=i;
+
+    if(i===currentPage) b.style.background='var(--accent-light)';
+
+    b.onclick=()=>{currentPage=i;renderProducts();}
+    el.appendChild(b);
+  }
+}
+
+filterProducts();
+</script>
+<script>
+function addToCart(id){
+    fetch(`/cart/add/${id}`, {
+        method: "POST"
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert("Added to cart!");
+    })
+    .catch(err => console.error("Error adding to cart:", err));
+}
+</script>
+
+</body>
+</html>

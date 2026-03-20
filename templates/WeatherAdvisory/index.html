@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Agriculture Weather Advisory</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://plus.unsplash.com/premium_photo-1661964124116-770cb0e24b6a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjV8fHdlYXRoZXIlMjBmYXJtc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Overlay for soft blur effect */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 30px 25px;
+      text-align: center;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .data {
+      font-size: 1rem;
+      margin: 8px 0;
+      text-align: left;
+      color: #f0f0f0;
+    }
+
+    .highlight {
+      color: #ffeb3b;
+      font-weight: 600;
+    }
+
+    .tip-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 20px;
+      text-align: left;
+      border-left: 5px solid #ffeb3b;
+      font-size: 0.95rem;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.15);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #fff;
+      font-size: 0.9rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .loader {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid #fff;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    /* Back to Home button */
+    .home-btn {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .home-btn i {
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+    }
+
+    .home-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+    }
+
+    .home-btn:hover i {
+      transform: translateX(-3px);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media(max-width: 500px) {
+      header { font-size: 1.7rem; }
+      .card { padding: 22px; }
+      .home-btn { padding: 10px 14px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <button class="home-btn" onclick="goHome()">🏠 Home</button>
+
+  <header>🌾 Smart Agriculture Weather Advisory</header>
+
+  <div class="card">
+    <h2 id="status">Fetching your location and weather data...</h2>
+    <div id="weather"></div>
+    <div id="advisory" class="tip-box"></div>
+  </div>
+
+  <footer>Developed for Smart Farming Support 🌱</footer>
+
+  <script>
+    function goHome() {
+      window.location.href = "/";
+    }
+
+    // Step 1: Get user location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(success, error);
+    } else {
+      document.querySelector(".card").innerHTML = "<p>❌ Geolocation not supported by this browser.</p>";
+    }
+
+    async function success(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      // Step 1.5: Get City Name using OpenStreetMap Reverse Geocoding
+      let cityName = "Unknown";
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+        const data = await res.json();
+        cityName = data.address.city || data.address.town || data.address.village || "Unknown";
+      } catch {
+        cityName = "Unknown";
+      }
+
+      fetchWeather(lat, lon, cityName);
+    }
+
+    function error() {
+      document.querySelector(".card").innerHTML = "<p>⚠️ Unable to fetch your location.</p>";
+    }
+
+    // Step 2: Fetch weather from Open-Meteo
+    async function fetchWeather(lat, lon, city) {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        displayWeather(data, city);
+      } catch (err) {
+        document.querySelector(".card").innerHTML = "<p>⚠️ Weather data not available.</p>";
+      }
+    }
+
+    // Step 3: Display weather & city name
+    function displayWeather(data, city) {
+      const c = data.current;
+      const weatherDiv = document.getElementById("weather");
+      const advisoryDiv = document.getElementById("advisory");
+
+      // Remove the “fetching” message
+      document.getElementById("status").style.display = "none";
+
+      const temp = c.temperature_2m;
+      const humidity = c.relative_humidity_2m;
+      const wind = c.wind_speed_10m;
+      const rain = c.precipitation;
+      const condition = interpretWeatherCode(c.weather_code);
+
+      weatherDiv.innerHTML = `
+        <h2>🌤 Current Weather (${city})</h2>
+        <div class="data"><b>Condition:</b> <span class="highlight">${condition}</span></div>
+        <div class="data"><b>Temperature:</b> ${temp}°C</div>
+        <div class="data"><b>Humidity:</b> ${humidity}%</div>
+        <div class="data"><b>Wind Speed:</b> ${wind} m/s</div>
+        <div class="data"><b>Precipitation:</b> ${rain} mm</div>
+      `;
+
+      let tip = "";
+      if (rain > 0) tip = "🌧 Rainy weather — avoid irrigation and ensure drainage.";
+      else if (condition.includes("Clear")) tip = "☀️ Clear sky — ideal for harvesting or fertilizer application.";
+      else if (condition.includes("Cloud")) tip = "☁️ Cloudy — reduce irrigation slightly; possible rain ahead.";
+      else if (temp > 35) tip = "🔥 High temperature — use mulching and provide shade for crops.";
+      else if (temp < 15) tip = "❄️ Cold conditions — cover plants to protect from frost.";
+      else if (wind > 10) tip = "💨 Windy — avoid spraying pesticides and secure covers.";
+      else tip = "🌱 Normal weather — good for general field work.";
+
+      advisoryDiv.innerHTML = `<h3>🌾 Advisory:</h3><p>${tip}</p>`;
+    }
+
+    function interpretWeatherCode(code) {
+      const map = {
+        0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+        45: "Fog", 48: "Rime fog", 51: "Light drizzle", 53: "Moderate drizzle",
+        55: "Dense drizzle", 61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+        71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+        80: "Rain showers", 81: "Moderate showers", 82: "Violent showers",
+        95: "Thunderstorm", 99: "Thunderstorm with hail"
+      };
+      return map[code] || "Unknown";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kisaanly — Trusted Agri Products</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+:root {
+  --accent: #11560e;
+  --accent-light: #eaf3ff;
+  --text: #1e1e1e;
+  --muted: #6b7280;
+  --bg: #f9fafb;
+  --card-bg: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Navbar */
+.header {
+  background: var(--card-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+a:hover { color: var(--accent); }
+
+/* Dropdown */
+.menu { position: relative; }
+.menu-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dropdown {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  background: var(--card-bg);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  min-width: 200px;
+}
+.dropdown.show { display: flex; }
+.dropdown a {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+}
+.dropdown a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 120px 20px 80px;
+  color: #fff;
+  background: 
+    linear-gradient(to top, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 35%),
+    url('https://images.unsplash.com/photo-1486754735734-325b5831c3ad?auto=format&fit=crop&q=80&w=1600') center/contain no-repeat;
+  background-size: cover;
+  height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #f6e2e2;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #b8b7b7;
+  margin-bottom: 25px;
+}
+
+/* Call-to-action button */
+.hero .cta {
+  background: linear-gradient(135deg, #11560e );
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+.hero .cta:hover {
+  background: linear-gradient(135deg, #11560e, #00b14f);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px #11560e;
+}
+
+
+
+/* Categories */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.card {
+  width: 160px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  text-align: center;
+  padding: 22px 16px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  transition: all .3s ease;
+  cursor: pointer;
+}
+.card .icon {
+  font-size: 34px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,119,255,.18);
+  background: var(--accent-light);
+}
+
+/* Section Style (shared) */
+.section {
+  max-width: 1140px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.section-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.8rem;
+}
+.section-header a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.seed-list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 10px;
+}
+.seed-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  width: 240px;
+  flex: 0 0 auto;
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.seed-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+.seed-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+.seed-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 12px 10px 4px;
+}
+.seed-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 2px 10px;
+}
+.seed-card .brand {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.seed-card button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  width: 80%;
+  margin-bottom: 16px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+.seed-card button:hover {
+  background: #11560e;
+  transform: scale(1.03);
+}
+#location-btn:hover span {
+  color: var(--accent);
+}
+
+
+/* Responsive */
+@media (max-width: 780px) {
+  .nav-left a { display: none; }
+  .hero h1 { font-size: 1.8rem; }
+  .categories { gap: 16px; }
+  .card { width: 45%; }
+}
+@media (max-width: 480px) {
+  .card { width: 100%; }
+}
+
+.logout-btn {
+    background: #134e1a;             
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s ease-in-out;
+}
+
+.logout-btn:hover {
+    background: #179d3d;
+}
+
+
+
+  </style>
+  </head>
+
+  <body>
+   <!-- Navbar -->
+<header class="header">
+  <div class="container">
+    <div class="nav-left">
+      <div class="brand">🌾 Kisaanly</div>
+
+      <a href="{{ url_for('ecom_pesticides') }}">Pesticides</a>
+      <a href="{{ url_for('ecom_seeds') }}">Seeds</a>
+      <a href="{{ url_for('ecom_equipments') }}">Equipment</a>
+
+      <div class="menu" id="moreMenu">
+        <button class="menu-button" id="moreBtn">
+          More <i class="fa-solid fa-caret-down"></i>
+        </button>
+
+        <div class="dropdown" id="moreDropdown">
+          <a href="{{ url_for('ecom_fertilizer') }}">Fertilizers</a>
+          <a href="{{ url_for('ecom_organic_nutrition') }}">Organic Crop Nutrition</a>
+          <a href="{{ url_for('ecom_organic_protection') }}">Organic Crop Protection</a>
+          <a href="{{ url_for('ecom_cattle') }}">Cattle Feed</a>
+        </div>
+      </div>
+    </div>
+        <div class="nav-right">
+          <button id="location-btn" style="background:none; border:none; font-family:'Poppins',sans-serif; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:1rem; color:#1e1e1e;">
+  <i class="fa-solid fa-location-dot" style="color:#11560e;"></i>
+  <span id="location-output">Detect Location</span>
+</button>
+
+<a href="/cart"><i class="fa-solid fa-cart-shopping"></i></a>
+          <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Trusted agri products. Delivered to your doorstep.</h1>
+      <p>Shop safe. Shop smart. Shop AgriStore.</p>
+      <button class="cta" onclick="location.href='#'">
+        <i class="fa-solid fa-bag-shopping"></i> Find Products
+      </button>
+    </section>
+
+    <!-- Categories -->
+<section class="categories">
+
+  <a href="{{ url_for('ecom_seeds') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+      <div class="label">Seeds</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('ecom_fertilizer') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-flask"></i></div>
+      <div class="label">Fertilizers</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('ecom_pesticides') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+      <div class="label">Pesticides</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('ecom_tools') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <div class="label">Tools & Machinery</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('ecom_organic_nutrition') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-leaf"></i></div>
+      <div class="label">Organic Nutrition</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('ecom_cattle') }}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+      <div class="icon"><i class="fa-solid fa-cow"></i></div>
+      <div class="label">Cattle Feed</div>
+    </div>
+  </a>
+
+</section>
+
+
+    <!-- Seeds Section -->
+<section class="section">
+  <div class="section-header">
+    <h1><span>🌱</span> Seeds</h1>
+    <a href="{{ url_for('ecom_seeds') }}">View More</a>
+  </div>
+
+  <div class="seed-list">
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQNevBTlBnSROiQ5OHXN8rhSBp-Km2iZEh7hbMSaYN4fAoLtpj--rQwg1x8ETkyQzfZQ7S7L562johuAkpJpNIJVfJe2jF68-e98iGqhXs">
+      <h3>AMAR GAPL MAIZE</h3>
+      <p>4 kilogram</p>
+      <p class="brand">VICTORY MARVEL</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRcz3B0si4Whix6U7sDKtmrvqHJ1Fc-oVT4sMRjFoWriWBQToEfzva2gqjFQhET7MbzhW79OQFOeElo50dbFKlqgYQ3QVl_WuH5sOWN45niW-QgQeoWQCVd5LgcRPWFmW7xKSEQwR4&usqp=CAc">
+      <h3>BEETROOT ES RUBY IMPROVED</h3>
+      <p>50 gram</p>
+      <p class="brand">EUREKA SEEDS INDIA PRIVATE LIMITED</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRI64ayR2y6w0jdJ01S915fGx44E3e_ZiZ6TWadQMDmgB6WAxVObvXdPseDUJ4V7AwP2DLLMHJgZi384cCJyF_EwEKwPMkb61j81k9mG9opanmx3kCtgwyjCAifV3Uh6Sn7AAi4bw&usqp=CAc">
+      <h3>BRINJAL ES SUNDARI F1 HYBRID</h3>
+      <p>10 gram</p>
+      <p class="brand">EUREKA SEEDS INDIA PRIVATE LIMITED</p>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Pesticides Section -->
+<section class="section">
+  <div class="section-header">
+    <h1><i class="fa-solid fa-spray-can-sparkles"></i> Pesticides</h1>
+    <a href="{{ url_for('ecom_pesticides') }}">View More</a>
+  </div>
+
+  <div class="seed-list">
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSP7EZchITQtr3w9_DmpLlfAwnmGjH6KpMRdbVmehZ3EnC0YZMuIR2ZqXNuu9BTVlBEIHVPwkd3El7AvwbO1DBOH5XKJYCkOApOrTxBNCH10Fsjws1CgIwyQ7U-fB05FBNFhm-Xzi1h&usqp=CAc">
+      <h3>ACEPHATE 75% SP</h3>
+      <p>1 kg</p>
+      <p class="brand">ADAMA INDIA</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcREPUAjIjpT2-U2yy5lNE9_U8RLQaapvSIWez0GPyURf54sottWO4AqFCp-QFQ3Q_pndrihcJbDZEkmHb1nAkiEacKx2VxhWvTdTuHXn7nk2QwQmkWDN9nIEQ">
+      <h3>MANCURE M45</h3>
+      <p>500 g</p>
+      <p class="brand">TATA RALLIS</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTl8hVcldX1g9c96W1D_GOMMAMfsx8sIKFS_Z_yEhOjb40j4N11HkZBz8_QF-IgDMbHJ09SZygwBxD_LbA7536YrvDbqR-izWujllqKfz4ZfwmCc_G3FcA0mg">
+      <h3>GLYPHOSATE 41% SL</h3>
+      <p>1 L</p>
+      <p class="brand">BHARAT INSECTICIDES</p>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Tools & Machinery Section -->
+<section class="section">
+  <div class="section-header">
+    <h1><i class="fa-solid fa-screwdriver-wrench"></i> Tools & Machinery</h1>
+    <a href="{{ url_for('ecom_tools') }}">View More</a>
+  </div>
+
+  <div class="seed-list">
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR7eQ0XvM2BaTezcVJWqE2_1ngLHwV1lGvxoMJ1k_NtFMxELiwTfEI2KvmC02ClcVXT3a5z_nLCLQ8vA1DCVubB5IPOnSD5VjVcjbhY44j7wdXYthrwBSgp">
+      <h3>AGRO SPRAYER</h3>
+      <p>16 L</p>
+      <p class="brand">FARM KING</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQzP88beUiHrcAu6J0Nb5jpKz_GKft7FNq5mL6yyya-p3E1QhC3XXvP55wKJz7eW6xMHxPGBWMEivug9aa-kQpQyOk5lhUX3Yes9HTCsKARCUuDpo7J5JRzzw">
+      <h3>POWER TILLER MINI</h3>
+      <p>5 HP</p>
+      <p class="brand">GREAVES COTTON</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSi_kccvBBI2pzAUjLOVGYpfEM4o3nFhR7tp3lTwChyYo3Yw0QiDgTru26njtrKP3HU0lzm-Oe9bX_wn6qBWbgVu6OyYG_YpukfUbgQ-zXfwqcE6uJhoJZ_bFsh6CTcAZtgnJBYsgpyhg&usqp=CAc">
+      <h3>BRUSH CUTTER</h3>
+      <p>Petrol</p>
+      <p class="brand">KISAN KRAFT</p>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Organic Crop Nutrition Section -->
+<section class="section">
+  <div class="section-header">
+    <h1><i class="fa-solid fa-leaf"></i> Organic Crop Nutrition</h1>
+    <a href="{{ url_for('ecom_organic_nutrition') }}">View More</a>
+  </div>
+
+  <div class="seed-list">
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQcrHHBV-jI7s8z295Zg_jzhjBNuB1MLgDLKKge0wCpwmwZBDP1y2s2oTcSoZ3Mo-RGSn7qrP9QiVTkb9gVTPaXyszxhIoA9VYuYj3R4IoYFNJrEg_LXlRp">
+      <h3>AZOSPIRILLUM BIO FERTILIZER</h3>
+      <p>500 ml</p>
+      <p class="brand">KRUSHI BIO ORGANIC</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTMA5tdK2pbnoVpVJrn8i-11SHGrs7SEOP6rdYCbDkobuLDT5iB_C7jCr2eOm8x_0ESxXjKI8qnsbLmaOyPadDAya3jEgC81SUcPiUyBFqdAkzLGL10g5QKuQ">
+      <h3>SEAWEED LIQUID EXTRACT</h3>
+      <p>1 L</p>
+      <p class="brand">GROW MORE ORGANICS</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQwg2WxLIRKdl9oxzqs9FuKsqGp1EimrfhzUJJeKYfKfA69QzaIqSQfOaS1no_M6F2XXXxIz5o6jecgtd0wCG5ftdyhUgGw5kkOm8Dy0c9dahABiL0f3ZXfwA">
+      <h3>ENRICHED VERMICOMPOST</h3>
+      <p>5 kg</p>
+      <p class="brand">NATURAGROW</p>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Cattle Feed Section -->
+<section class="section">
+  <div class="section-header">
+    <h1><i class="fa-solid fa-cow"></i> Cattle Feed</h1>
+    <a href="{{ url_for('ecom_cattle') }}">View More</a>
+  </div>
+
+  <div class="seed-list">
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRcfyAItLT3jBdPxqWc3-3UDv5N_sK-sJFZbQmqrBYIVkeWfoK76GJXqjP_PbZtIwS_xHtLpyAtpAEQdY4Sa3kChjisgXB8CQ">
+      <h3>AMUL DAIRY FEED</h3>
+      <p>50 kg</p>
+      <p class="brand">AMUL AGRO</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSM79D8uwmMd7kw94BnNXQaheKd5Zd3UF-7WJBMtHdeHWEiBTVVTk86UVoUmaGXgXmIoue4n6HaWu75uT8KGGvdE9ECtwCJ8ugnLP6FdaWALZYJVjOXJyNwRA">
+      <h3>GREEN FODDER SEEDS</h3>
+      <p>1 kg</p>
+      <p class="brand">VIJAYA AGRI FEEDS</p>
+      <button>Add To Cart</button>
+    </div>
+
+    <div class="seed-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSnxh-mo48IfPv6XyBa7o1xSZO5mLnF1FlNdj625NoRJHMFJfG0F1zSzfixMKgom_SOUknhpGKSyh0ffq7Lviq9wttY5HtwSISB09PK6gwdZmM55smuJuBaBg">
+      <h3>MINERAL MIXTURE PLUS</h3>
+      <p>5 kg</p>
+      <p class="brand">INDOFARM FEEDS</p>
+      <button>Add To Cart</button>
+    </div>
+
+  </div>
+</section>
+
+    <!-- 🌾 Agriculture E-Commerce Website Footer -->
+    <footer
+      style="background-color: #2f2f2f; color: #ddd; padding: 60px 0; font-family: 'Poppins', sans-serif;">
+      <div
+        style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+
+        <div style="flex: 1 1 250px;">
+  <h3 style="color: #fff; margin-bottom: 15px;">Kissanly</h3>
+  <p style="line-height: 1.7;">
+    Kissanaly connects farmers with intelligent tools, quality products, and
+    timely guidance. Our goal is to make farming easier, smarter, and more
+    profitable for every grower.
+  </p>
+</div>
+
+
+        <!-- Quick Links -->
+        <div style="flex: 1 1 200px;">
+          <h4 style="color: #fff; margin-bottom: 15px;">Quick Links</h4>
+          <ul style="list-style: none; padding: 0; line-height: 2;">
+            <li><a href="home.html"
+                style="color: #ddd; text-decoration: none;">Home</a></li>
+            <li><a href="#about-us"
+                style="color: #ddd; text-decoration: none;">About Us</a></li>
+            <li><a href="assets/products.html"
+                style="color: #ddd; text-decoration: none;">Products</a></li>
+            <li><a href="#contact"
+                style="color: #ddd; text-decoration: none;">Contact</a></li>
+            <li><a href="FAQs"
+                style="color: #ddd; text-decoration: none;">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Support -->
+        <div style="flex: 1 1 220px;">
+          <h4 style="color: #fff; margin-bottom: 15px;">Customer Support</h4>
+          <ul style="list-style: none; padding: 0; line-height: 2;">
+            <li><a href="#" style="color: #ddd; text-decoration: none;">Track
+                Order</a></li>
+            <li><a href="#" style="color: #ddd; text-decoration: none;">Shipping
+                Policy</a></li>
+            <li><a href="#" style="color: #ddd; text-decoration: none;">Return
+                Policy</a></li>
+            <li><a href="#" style="color: #ddd; text-decoration: none;">Privacy
+                Policy</a></li>
+            <li><a href="#" style="color: #ddd; text-decoration: none;">Terms &
+                Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div style="flex: 1 1 250px;">
+          <h4 style="color: #fff; margin-bottom: 15px;">Get in Touch</h4>
+          <p>📍 Bandra West, Mumbai, India</p>
+          <p>📞 +91 00000000000</p>
+          <p>✉️ support@kisaanly.in</p>
+          <div style="margin-top: 10px;">
+            <a href="#"
+              style="color: #ddd; margin-right: 10px; font-size: 20px;"><i
+                class="fab fa-facebook"></i></a>
+            <a href="#"
+              style="color: #ddd; margin-right: 10px; font-size: 20px;"><i
+                class="fab fa-instagram"></i></a>
+            <a href="#"
+              style="color: #ddd; margin-right: 10px; font-size: 20px;"><i
+                class="fab fa-twitter"></i></a>
+            <a href="#" style="color: #ddd; font-size: 20px;"><i
+                class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div
+        style="text-align: center; padding-top: 30px; border-top: 1px solid #444; margin-top: 40px; font-size: 14px;">
+        © 2025 Kisaanly. All rights reserved. | Designed for Indian Farmers 🌾
+      </div>
+    </footer>
+
+    <!-- Font Awesome (for social icons) -->
+    <script src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"></script>
+
+    <script>
+    const moreMenu = document.getElementById('moreMenu');
+    const moreBtn = document.getElementById('moreBtn');
+    const moreDropdown = document.getElementById('moreDropdown');
+    moreBtn.addEventListener('click', () => {
+      moreDropdown.classList.toggle('show');
+    });
+    document.addEventListener('click', (e) => {
+      if (!moreMenu.contains(e.target)) moreDropdown.classList.remove('show');
+    });
+  </script>
+  <script>
+  const locationOutput = document.getElementById("location-output");
+
+  function getLocation() {
+    if (navigator.geolocation) {
+      locationOutput.textContent = "📍 Detecting...";
+      navigator.geolocation.getCurrentPosition(success, error);
+    } else {
+      locationOutput.textContent = "❌ Not Supported";
+    }
+  }
+
+  async function success(position) {
+    const { latitude, longitude } = position.coords;
+    try {
+      // ✅ Using a public proxy to fix blocked API (CORS issue)
+      const proxyUrl = "https://api.allorigins.win/raw?url=";
+      const apiUrl = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
+
+      const res = await fetch(proxyUrl + encodeURIComponent(apiUrl));
+      const data = await res.json();
+      const city = data.address.city || data.address.town || data.address.village || "Unknown";
+      locationOutput.textContent = `📍 ${city}`;
+    } catch (err) {
+      console.error(err);
+      locationOutput.textContent = "⚠️ Location Error";
+    }
+  }
+
+  function error(err) {
+    if (err.code === err.PERMISSION_DENIED) {
+      locationOutput.textContent = "🚫 Permission Denied";
+    } else {
+      locationOutput.textContent = "⚠️ Location Error";
+    }
+  }
+
+  window.onload = getLocation;
+</script>
+
+  </body>
+  
+
+</html>

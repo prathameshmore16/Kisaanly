@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout — Kisaanly</title>
+    <style>
+        body { font-family: Poppins, sans-serif; background:#f5f7fa; padding:30px; }
+        .box {
+            max-width:500px; margin:auto; background:white; padding:25px;
+            border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08);
+        }
+        h2 { margin-top:0; color:#2e8b57; }
+
+        label { font-weight:600; display:block; margin:12px 0 6px; }
+        input, textarea {
+            width:100%; padding:10px;
+            border:1px solid #ccc; border-radius:8px;
+            font-size:15px;
+        }
+        textarea { height:80px; resize:none; }
+
+        .price {
+            font-size:22px; font-weight:700; color:#2e8b57;
+            text-align:center; margin:20px 0;
+        }
+
+        button {
+            width:100%; padding:12px; background:#2e8b57; color:white;
+            border:none; border-radius:8px; cursor:pointer; font-size:16px;
+        }
+        button:hover { background:#276c49; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Checkout</h2>
+
+    <p>Your payable amount:</p>
+    <div class="price" id="amount">₹0</div>
+
+    <form action="/save_address" method="POST">
+
+        <h3 style="color:#2e8b57;">Delivery Details</h3>
+
+        <label>Full Name</label>
+        <input name="name" required>
+
+        <label>Phone Number</label>
+        <input name="phone" required>
+
+        <label>Address</label>
+        <textarea name="address" required></textarea>
+
+        <label>Pincode</label>
+        <input name="pincode" required>
+
+        <label>City</label>
+        <input name="city" required>
+
+        <label>State</label>
+        <input name="state" required>
+
+        <button type="submit">Proceed to Payment →</button>
+    </form>
+</div>
+
+<script>
+    // Fetch cart total
+    fetch("/cart/data")
+        .then(r => r.json())
+        .then(items => {
+            let total = items.reduce((s,i)=>s+i.price*i.qty,0);
+            document.getElementById("amount").textContent = "₹" + total;
+            sessionStorage.setItem("pay_amount", total);
+        });
+</script>
+
+</body>
+</html>

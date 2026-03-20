@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Farmer Financial Planner — India</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            /* 🌿 Clean Grid Layout Theme */
+            :root {
+                --primary-green: #16692b;
+                --light-green: #eef5ee;
+                --text-dark: #ea2020;
+                --text-muted: #160909;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                margin: 0;
+                color: var(--text-dark);
+                /* Background image with subtle blur */
+                background: url('https://plus.unsplash.com/premium_photo-1663088552115-c1eeb25966f0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZmFybSUyMGZpbmFuY2UlMjBjYWxjdWxhdGlvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900')
+                    no-repeat center center fixed;
+                background-size: cover;
+            }
+
+            /* --- Header --- */
+            header {
+                background: rgba(22, 105, 43, 0.95);
+                color: white;
+                text-align: center;
+                padding: 40px 20px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            header h1 {
+                font-size: 32px;
+                font-weight: 700;
+                margin: 0;
+                letter-spacing: 1px;
+            }
+
+            header .muted {
+                font-size: 14px;
+                opacity: 0.8;
+                margin-top: 5px;
+            }
+
+            header svg {
+                fill: white;
+                margin-bottom: 8px;
+            }
+
+            /* --- Main Container & Grid Alignment --- */
+            .container {
+                max-width: 1200px; /* Increased max width for better grid spread */
+                margin: 40px auto;
+                padding: 0 20px;
+            }
+
+            .grid {
+                display: grid;
+                /* Main form on the left (2 parts), reference/results on the right (1 part) */
+                grid-template-columns: 2fr 1fr;
+                gap: 25px;
+                margin-top: 20px;
+                align-items: flex-start; /* Aligns content to the top */
+            }
+
+            /* --- Card Styling --- */
+            .card {
+                background: rgba(255, 255, 255, 0.95);
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(250, 214, 214, 0.1);
+                border-top: 4px solid var(--primary-green);
+            }
+
+            /* --- Form Layout --- */
+            #planner {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            label {
+                display: block;
+                font-weight: 600;
+                font-size: 14px;
+                margin: 8px 0 4px;
+                color: var(--primary-green);
+            }
+
+            input[type='text'],
+            input[type='number'],
+            select {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #e54a4a;
+                border-radius: 6px;
+                font-size: 14px;
+                box-sizing: border-box;
+                transition: border-color 0.3s;
+            }
+
+            input:focus,
+            select:focus {
+                border-color: var(--primary-green);
+                outline: none;
+                box-shadow: 0 0 5px rgba(22, 105, 43, 0.2);
+            }
+
+            /* --- Buttons --- */
+            button {
+                background: var(--primary-green);
+                color: white;
+                padding: 10px 18px;
+                border-radius: 6px;
+                font-weight: 600;
+                cursor: pointer;
+                border: none;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            button:hover {
+                background: #1f7b37;
+                transform: translateY(-1px);
+            }
+
+            .note {
+                font-size: 12px;
+                color: var(--text-muted);
+                margin-left: 10px;
+            }
+
+            /* --- Results Styling --- */
+            .result h3,
+            .result h4 {
+                color: var(--primary-green);
+                border-bottom: 2px solid var(--light-green);
+                padding-bottom: 5px;
+                margin-bottom: 15px;
+            }
+
+            .muted {
+                color: var(--text-muted);
+                font-size: 14px;
+            }
+
+            .metric {
+                display: flex;
+                justify-content: space-between;
+                padding: 6px 0;
+                border-bottom: 1px dotted #e0e0e0;
+                font-size: 15px;
+            }
+
+            .metric:last-of-type {
+                border-bottom: none;
+            }
+
+            .metric strong {
+                font-size: 16px;
+                color: #0f172a;
+            }
+
+            /* --- Tips & Footer --- */
+            .tips {
+                background: var(--light-green);
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+            }
+
+            footer {
+                text-align: center;
+                background: rgba(22, 105, 43, 0.9);
+                color: white;
+                padding: 20px;
+                font-size: 14px;
+                margin-top: 60px;
+                width: 100%; /* Full width footer */
+            }
+
+            /* --- Responsive Adjustments --- */
+            @media (max-width: 900px) {
+                .grid {
+                    /* Stacks the sections on smaller screens */
+                    grid-template-columns: 1fr;
+                }
+                .container {
+                    margin: 20px auto;
+                }
+                .row {
+                    grid-template-columns: 1fr; /* Stack form inputs vertically */
+                }
+                .note {
+                    display: block;
+                    margin-top: 10px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 4.5 6.8 11.7 6.96 11.88.17.2.47.2.64 0C12.2 20.7 19 13.5 19 9c0-3.87-3.13-7-7-7z"
+                        fill="white"
+                    />
+                </svg>
+                <div>
+                    <h1>Farmer Financial Planner — India 💰</h1>
+                    <div class="muted">Estimate costs, revenue, profit & get
+                        actionable tips (single-page tool)</div>
+                </div>
+            </header>
+
+            <div class="grid">
+                <div>
+                    <div class="card">
+                        <form id="planner">
+                            <div class="row">
+                                <div>
+                                    <label>Farmer name (optional)</label>
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        placeholder="e.g., Ramesh"
+                                    />
+                                </div>
+                                <div>
+                                    <label>State / District (optional)</label>
+                                    <input
+                                        type="text"
+                                        id="location"
+                                        placeholder="e.g., Maharashtra, Ahmednagar"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin-top: 10px">
+                                <div>
+                                    <label>Area</label>
+                                    <input
+                                        type="number"
+                                        id="area"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="numeric value"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label>Unit</label>
+                                    <select id="areaUnit">
+                                        <option value="acre">Acres</option>
+                                        <option value="hectare">Hectares</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 10px" class="row">
+                                <div>
+                                    <label>Crop / Commodity</label>
+                                    <input
+                                        type="text"
+                                        id="crop"
+                                        placeholder="e.g., Cotton, Wheat, Sugarcane"
+                                    />
+                                </div>
+                                <div>
+                                    <label>Season / Crop Duration
+                                        (months)</label>
+                                    <input
+                                        type="number"
+                                        id="months"
+                                        min="1"
+                                        step="1"
+                                        placeholder="e.g., 4"
+                                    />
+                                </div>
+                            </div>
+
+                            <hr
+                                style="margin: 20px 0; border: none; border-top: 1px dashed #cfd8dc"
+                            />
+
+                            <h4 style="color:var(--text-dark);margin:0 0 10px 0;font-weight:700">Cost Estimates (Per Area Unit)</h4>
+                            <div class="row">
+                                <div>
+                                    <label>Seed / planting cost (per area
+                                        unit)</label>
+                                    <input
+                                        type="number"
+                                        id="seedCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per acre or hectare"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label>Fertilizer & chemicals (per unit)</label>
+                                    <input
+                                        type="number"
+                                        id="fertCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per area unit"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin-top: 10px">
+                                <div>
+                                    <label>Labor cost (per unit)</label>
+                                    <input
+                                        type="number"
+                                        id="laborCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per area unit"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label>Irrigation / fuel / electricity (per
+                                        unit)</label>
+                                    <input
+                                        type="number"
+                                        id="irrigationCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per area unit"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin-top: 10px">
+                                <div>
+                                    <label>Machinery / rent / repairs (per
+                                        unit)</label>
+                                    <input
+                                        type="number"
+                                        id="machineryCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per area unit"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label>Other costs (per unit)</label>
+                                    <input
+                                        type="number"
+                                        id="otherCost"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per area unit"
+                                        value="0"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <hr
+                                style="margin: 20px 0; border: none; border-top: 1px dashed #cfd8dc"
+                            />
+
+                            <h4 style="color:var(--text-dark);margin:0 0 10px 0;font-weight:700">Revenue & Financing</h4>
+                            <div class="row">
+                                <div>
+                                    <label>Expected yield (per unit)</label>
+                                    <input
+                                        type="number"
+                                        id="yieldPer"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="kg per acre/hectare"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label>Expected price (₹ per kg)</label>
+                                    <input
+                                        type="number"
+                                        id="pricePerUnit"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ per kg"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 10px" class="row">
+                                <div>
+                                    <label>Govt subsidy or grant (total amount
+                                        ₹)</label>
+                                    <input
+                                        type="number"
+                                        id="subsidy"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="₹ total (will reduce cost)"
+                                        value="0"
+                                    />
+                                </div>
+                                <div>
+                                    <label>Loan amount (₹) — if any</label>
+                                    <input
+                                        type="number"
+                                        id="loanAmt"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="Loan principal"
+                                        value="0"
+                                    />
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 10px" class="row">
+                                <div>
+                                    <label>Loan annual interest rate (%)</label>
+                                    <input
+                                        type="number"
+                                        id="loanRate"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="e.g., 10"
+                                        value="0"
+                                    />
+                                </div>
+                                <div>
+                                    <label>Loan tenure (years)</label>
+                                    <input
+                                        type="number"
+                                        id="loanYears"
+                                        min="0"
+                                        step="1"
+                                        placeholder="e.g., 3"
+                                        value="0"
+                                    />
+                                </div>
+                            </div>
+
+                            <div
+                                style="margin-top: 25px; display: flex; gap: 15px; align-items: center"
+                            >
+                                <button type="button" onclick="calculate()">
+                                    📊 Calculate Profit
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="resetForm()"
+                                    style="
+                                        background: #f0f0f0;
+                                        color: var(--text-dark);
+                                        border: 1px solid #ddd;
+                                    "
+                                >
+                                    🔄 Reset Form
+                                </button>
+                                <small class="note">All numbers in ₹. Area unit
+                                    pricing should match chosen area unit.</small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card" style="margin-top: 25px">
+                        <div
+                            class="result"
+                            id="results"
+                            aria-live="polite"
+                        >
+                            <h3>Financial Results</h3>
+                            <div class="muted">Enter inputs and click
+                                <strong>Calculate Profit</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-top: 0">Quick Reference & Helpers 💡</h3>
+                    <div
+                        class="muted"
+                        style="margin-bottom: 15px; font-size: 13px"
+                    >
+                        Use these if you need to change units or compute
+                        conversions.
+                    </div>
+                    <div style="display: grid; gap: 15px">
+                        <div class="card" style="padding: 15px; border-top: 4px solid #f9a825">
+                            <div style="font-weight: 700; color: #f9a825">
+                                Area Conversions
+                            </div>
+                            <div
+                                class="muted"
+                                style="font-size: 14px; margin-top: 6px"
+                            >
+                                1 hectare = **2.471** acres
+                            </div>
+                            <div
+                                class="muted"
+                                style="font-size: 14px; margin-top: 4px"
+                            >
+                                1 acre = **0.404** hectares
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding: 15px; border-top: 4px solid #42a5f5">
+                            <div style="font-weight: 700; color: #42a5f5">
+                                Loan EMI Information
+                            </div>
+                            <div
+                                class="muted"
+                                style="font-size: 13px; margin-top: 6px"
+                            >
+                                EMI is calculated using a standard monthly
+                                amortization formula. Enter **correct annual
+                                rate and tenure** for an accurate interest cost.
+                            </div>
+                        </div>
+
+                        <div class="card tips" style="padding: 15px; border-top: 4px solid #66bb6a; background: var(--light-green)">
+                            <div style="font-weight: 700; color: #66bb6a">
+                                Key Farming Tips
+                            </div>
+                            <ul
+                                class="muted"
+                                style="padding-left: 18px; margin: 6px 0"
+                            >
+                                <li>Check **Minimum Support Price (MSP)** and
+                                    mandi rates before finalizing sale.</li>
+                                <li>Utilize **crop insurance (PMFBY)** to hedge
+                                    against weather risks.</li>
+                                <li>Bulk buying of inputs can often **reduce
+                                    total cost**.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Disclaimer: This tool gives estimates. For government programmes, local mandi prices, and personalised loans check local extension officers or banks.
+        </footer>
+
+        <script>
+            function toNumber(id) {
+                return Number(document.getElementById(id).value || 0);
+            }
+            function format(x) {
+                return Number(x).toLocaleString('en-IN', {
+                    maximumFractionDigits: 2,
+                    minimumFractionDigits: 2,
+                });
+            }
+
+            function calculate() {
+                // read inputs
+                const name = document.getElementById('name').value.trim();
+                const loc = document.getElementById('location').value.trim();
+                const area = toNumber('area');
+                const unit = document.getElementById('areaUnit').value; // 'acre' or 'hectare'
+                const areaInAcres = unit === 'acre' ? area : area * 2.47105381;
+                const areaInHectares =
+                    unit === 'hectare' ? area : area / 2.47105381;
+
+                const seedCost = toNumber('seedCost');
+                const fertCost = toNumber('fertCost');
+                const laborCost = toNumber('laborCost');
+                const irrigationCost = toNumber('irrigationCost');
+                const machineryCost = toNumber('machineryCost');
+                const otherCost = toNumber('otherCost');
+
+                const yieldPer = toNumber('yieldPer'); // kg per unit
+                const pricePer = toNumber('pricePerUnit');
+
+                const subsidy = toNumber('subsidy');
+                const loanAmt = toNumber('loanAmt');
+                const loanRate = toNumber('loanRate');
+                const loanYears = Number(
+                    document.getElementById('loanYears').value || 0
+                );
+
+                if (
+                    area <= 0 ||
+                    seedCost < 0 ||
+                    fertCost < 0 ||
+                    laborCost < 0 ||
+                    yieldPer <= 0 ||
+                    pricePer <= 0
+                ) {
+                    document.getElementById(
+                        'results'
+                    ).innerHTML = `<div class="muted">Please provide positive values for <strong>Area, all costs, expected yield</strong> and <strong>expected price</strong>.</div>`;
+                    return;
+                }
+
+                // total input cost per chosen unit
+                const costPerUnit =
+                    seedCost +
+                    fertCost +
+                    laborCost +
+                    irrigationCost +
+                    machineryCost +
+                    otherCost;
+                const totalInputCost = costPerUnit * area; // because per unit cost matches area unit
+
+                // subsidy reduces total cost
+                const totalCostAfterSubsidy = Math.max(
+                    0,
+                    totalInputCost - subsidy
+                );
+
+                // loan interest calculation using EMI amortization to compute total interest over tenure
+                let totalInterest = 0;
+                let totalPayment = 0;
+                if (loanAmt > 0 && loanRate > 0 && loanYears > 0) {
+                    const n = loanYears * 12;
+                    const monthlyRate = loanRate / 100 / 12;
+                    const emi =
+                        (loanAmt * monthlyRate) /
+                        (1 - Math.pow(1 + monthlyRate, -n));
+                    totalPayment = emi * n;
+                    totalInterest = totalPayment - loanAmt;
+                } else if (loanAmt > 0 && (loanRate === 0 || loanYears === 0)) {
+                    // if zero rate or zero years assume no interest
+                    totalInterest = 0;
+                    totalPayment = loanAmt;
+                }
+
+                // revenue
+                const totalYieldKg = yieldPer * area; // per chosen unit
+                const revenue = totalYieldKg * pricePer;
+
+                const grandTotalCost =
+                    totalCostAfterSubsidy + loanAmt + totalInterest; // include principal & interest as cash outflows
+
+                const profit = revenue - grandTotalCost;
+                const roi =
+                    grandTotalCost > 0
+                        ? (profit / grandTotalCost) * 100
+                        : profit > 0
+                        ? Infinity
+                        : 0;
+
+                const breakevenPrice =
+                    totalYieldKg > 0 ? grandTotalCost / totalYieldKg : 0;
+
+                // Per acre/hectare breakdown
+                const costPerAcre =
+                    unit === 'acre'
+                        ? costPerUnit
+                        : costPerUnit / 2.47105381;
+                const costPerHectare =
+                    unit === 'hectare'
+                        ? costPerUnit
+                        : costPerUnit * 2.47105381;
+
+                // Build results HTML
+                let html = '';
+                html += '<h4 style="margin:0 0 8px 0">Summary</h4>';
+                html +=
+                    '<div class="muted" style="margin-bottom:8px">' +
+                    (name
+                        ? 'Farmer: <strong>' + escapeHtml(name) + '</strong>'
+                        : '') +
+                    (loc
+                        ? ' — Location: <strong>' + escapeHtml(loc) + '</strong>'
+                        : '') +
+                    '</div>';
+
+                html += `<div class="metric"><div>Total input cost (before subsidy)</div><div>₹ ${format(
+                    totalInputCost
+                )}</div></div>`;
+                html += `<div class="metric"><div>Subsidy / Grant (applied)</div><div>- ₹ ${format(
+                    subsidy
+                )}</div></div>`;
+                html += `<div class="metric"><div>Input cost after subsidy</div><div>₹ ${format(
+                    totalCostAfterSubsidy
+                )}</div></div>`;
+                html += `<div class="metric"><div>Loan principal (cash used)</div><div>₹ ${format(
+                    loanAmt
+                )}</div></div>`;
+                html += `<div class="metric"><div>Total interest over tenure</div><div>₹ ${format(
+                    totalInterest
+                )}</div></div>`;
+                html += `<div class="metric" style="margin-top:5px;border-top:2px solid ${
+                    profit >= 0 ? 'green' : 'red'
+                }; padding-top:10px;"><div><strong>Grand Total Cash Outflow</strong></div><div><strong>₹ ${format(
+                    grandTotalCost
+                )}</strong></div></div>`;
+
+                html += '<div style="height: 10px;"></div>';
+                html += `<div class="metric"><div>Expected total yield</div><div>${format(
+                    totalYieldKg
+                )} kg</div></div>`;
+                html += `<div class="metric"><div>Expected gross revenue</div><div>₹ ${format(
+                    revenue
+                )}</div></div>`;
+
+                // Profit/Loss Highlight
+                html += `<div class="metric" style="font-size:18px;margin-top:10px; padding:10px 0; border-top:3px solid ${
+                    profit >= 0 ? '#1f7b37' : '#d32f2f'
+                }; border-bottom:3px solid ${
+                    profit >= 0 ? '#1f7b37' : '#d32f2f'
+                }; color:${
+                    profit >= 0 ? '#1f7b37' : '#d32f2f'
+                }; font-weight:700"><div>Estimated ${
+                    profit >= 0 ? 'PROFIT' : 'LOSS'
+                }</div><div>₹ ${format(Math.abs(profit))}</div></div>`;
+
+                html += `<div class="metric"><div>Return on invested cash (%)</div><div>${
+                    isFinite(roi) ? format(roi) + ' %' : '∞'
+                }</div></div>`;
+                html += `<div class="metric"><div>Break-even price (₹ / kg)</div><div>₹ ${format(
+                    breakevenPrice
+                )}</div></div>`;
+
+                // Per-area details
+                html += '<div style="height:15px"></div>';
+                html +=
+                    '<div class="muted" style="font-size:13px; font-weight:600;">Per-Area Cost Reference:</div>';
+                html += `<div class="metric"><div>Cost per acre (approx)</div><div>₹ ${format(
+                    costPerAcre
+                )}</div></div>`;
+                html += `<div class="metric"><div>Cost per hectare (approx)</div><div>₹ ${format(
+                    costPerHectare
+                )}</div></div>`;
+
+                // Tips based on profit
+                html += '<div class="tips">';
+                html +=
+                    '<h4 style="margin:6px 0; color:var(--primary-green)">Tailored Action Tips</h4>';
+
+                if (profit < 0) {
+                    html += `<div class="muted">Your estimate shows a <strong>loss</strong>. Actions to consider:</div>`;
+                    html +=
+                        '<ul class="muted" style="padding-left:18px;margin-top:8px">';
+                    html +=
+                        '<li>**Reduce Input Costs:** Negotiate bulk prices for seed/fertilizer or join a cooperative.</li>';
+                    html +=
+                        '<li>**Manage Price Risk:** Explore contract farming or pre-harvest sale agreements.</li>';
+                    html +=
+                        '<li>**Review Finance:** Check for lower-interest Kisan Credit Card (KCC) options.</li>';
+                    html +=
+                        '<li>**Increase Yield:** Focus on soil health and optimal use of inputs for the next cycle.</li>';
+                    html += '</ul>';
+                } else {
+                    html += `<div class="muted">Your estimate shows a healthy <strong>profit</strong>. Suggestions to maintain & improve:</div>`;
+                    html +=
+                        '<ul class="muted" style="padding-left:18px;margin-top:8px">';
+                    html +=
+                        '<li>**Stagger Sales:** Avoid selling the whole harvest at once; track daily mandi prices.</li>';
+                    html +=
+                        '<li>**Storage:** Use warehousing or cold storage (if needed) to wait for peak market prices.</li>';
+                    html +=
+                        '<li>**Invest:** Put a portion of profit into better equipment or advanced irrigation (drip).</li>';
+                    html +=
+                        '<li>**Hedge Risk:** Secure crop insurance (PMFBY) for future seasons.</li>';
+                    html += '</ul>';
+                }
+
+                // Additional automated suggestions
+                html += '<div style="height:8px"></div>';
+                html += '<div class="muted">General Guidance:</div>';
+                html +=
+                    '<ul class="muted" style="padding-left:18px;margin-top:6px">';
+                html += `<li>Compare your **break-even price** (₹ ${format(
+                    breakevenPrice
+                )}/kg) with current market price.</li>`;
+                html +=
+                    '<li>**Keep records** of all expenses & sales; this is crucial for loan applications and tax purposes.</li>';
+                html +=
+                    '<li>If your **loan interest** is high, try to refinance with a lower rate scheme.</li>';
+                html += '</ul>';
+
+                html += '</div>'; // tips
+
+                // show exported summary button
+                html +=
+                    '<div style="margin-top:15px;display:flex;gap:8px"><button onclick="downloadReport()">📥 Download Summary (CSV)</button><button style="background:#fff;color:var(--text-dark);border:1px solid #e6e9ed" onclick="window.print()">🖨️ Print Report</button></div>';
+
+                document.getElementById('results').innerHTML = html;
+
+                // store last results for download
+                window._lastResult = {
+                    name,
+                    loc,
+                    area,
+                    unit,
+                    areaInAcres,
+                    areaInHectares,
+                    costPerUnit,
+                    totalInputCost,
+                    subsidy,
+                    totalCostAfterSubsidy,
+                    loanAmt,
+                    totalInterest,
+                    grandTotalCost,
+                    totalYieldKg,
+                    revenue,
+                    profit,
+                    roi,
+                    breakevenPrice,
+                };
+            }
+
+            function downloadReport() {
+                const r = window._lastResult;
+                if (!r) {
+                    alert('Please calculate first.');
+                    return;
+                }
+                const rows = [];
+                rows.push(['Field', 'Value']);
+                rows.push(['Farmer', r.name || '']);
+                rows.push(['Location', r.loc || '']);
+                rows.push(['Area', r.area + ' ' + (r.unit || '')]);
+                rows.push(['Area (acres)', r.areaInAcres.toFixed(4)]);
+                rows.push(['Area (hectares)', r.areaInHectares.toFixed(4)]);
+                rows.push([
+                    'Total input cost (before subsidy) (₹)',
+                    r.totalInputCost.toFixed(2),
+                ]);
+                rows.push(['Subsidy (₹)', r.subsidy.toFixed(2)]);
+                rows.push([
+                    'Input cost after subsidy (₹)',
+                    r.totalCostAfterSubsidy.toFixed(2),
+                ]);
+                rows.push(['Loan principal (₹)', r.loanAmt.toFixed(2)]);
+                rows.push(['Total interest (₹)', r.totalInterest.toFixed(2)]);
+                rows.push(['Grand total outflow (₹)', r.grandTotalCost.toFixed(2)]);
+                rows.push(['Expected yield (kg)', r.totalYieldKg.toFixed(2)]);
+                rows.push(['Expected revenue (₹)', r.revenue.toFixed(2)]);
+                rows.push(['Profit (₹)', r.profit.toFixed(2)]);
+                rows.push([
+                    'ROI (%)',
+                    isFinite(r.roi) ? r.roi.toFixed(2) : 'Infinity',
+                ]);
+                rows.push([
+                    'Break-even price (₹/kg)',
+                    r.breakevenPrice.toFixed(4),
+                ]);
+
+                const csv = rows
+                    .map(r =>
+                        r
+                            .map(c =>
+                                `"${String(c).replace(/"/g, '""')}"`
+                            )
+                            .join(',')
+                    )
+                    .join('\n');
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'farmer-summary.csv';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function resetForm() {
+                document.getElementById('planner').reset();
+                document.getElementById(
+                    'results'
+                ).innerHTML = `<h3>Financial Results</h3><div class="muted">Enter inputs and click <strong>Calculate Profit</strong>.</div>`;
+                window._lastResult = null;
+            }
+
+            function escapeHtml(text) {
+                return text.replace(/[&<>"']/g, function (m) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;',
+                    }[m];
+                });
+            }
+        </script>
+    </body>
+</html>

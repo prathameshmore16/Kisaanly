@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisaanly — Cart</title>
+
+<style>
+  body { font-family: Poppins, sans-serif; margin:0; background:#f6f8fa; }
+  .container { max-width:900px; margin:30px auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+  h2 { margin-bottom:15px; }
+
+  .item {
+    display:flex; gap:15px; align-items:center;
+    padding:12px; border-bottom:1px solid #eee;
+  }
+  .item img { width:80px; height:80px; object-fit:cover; border-radius:8px; }
+  .title { font-weight:600; }
+  .price { color:#2e8b57; font-weight:700; }
+
+  .qty-box { display:flex; align-items:center; gap:8px; }
+  .qty-btn {
+    width:26px; height:26px; border:none; border-radius:6px; cursor:pointer;
+    background:#2e8b57; color:white; font-size:18px; line-height:26px;
+  }
+  .remove-btn { color:red; cursor:pointer; font-size:14px; }
+  #totalBox { margin-top:20px; font-size:20px; font-weight:700; color:#2e8b57; }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Your Cart</h2>
+
+  <div id="cartItems"></div>
+
+  <div id="totalBox">Total: ₹0</div>
+
+<a id="checkoutBtn" href="/checkout"
+   style="display:block; margin-top:20px; 
+   background:#2e8b57; color:white; 
+   padding:12px 16px; text-align:center; 
+   border-radius:10px; text-decoration:none; 
+   font-weight:600;">
+   Proceed to Checkout →
+</a>
+
+</div>
+
+<script>
+// ------------------------- Fetch Cart Items -------------------------
+function loadCart() {
+  fetch("/cart/data")
+    .then(r => r.json())
+    .then(items => {
+      const box = document.getElementById("cartItems");
+      box.innerHTML = "";
+
+      let total = 0;
+
+      if(items.length === 0){
+        box.innerHTML = "<p>No items in cart.</p>";
+        document.getElementById("totalBox").textContent = "Total: ₹0";
+        return;
+      }
+
+      items.forEach(p => {
+        total += p.price * p.qty;
+
+        box.innerHTML += `
+          <div class="item">
+            <img src="${p.img}">
+            <div style="flex:1">
+              <div class="title">${p.title}</div>
+              <div class="price">₹ ${p.price}</div>
+
+              <div class="qty-box">
+                <button class="qty-btn" onclick="updateQty(${p.id}, 'dec')">−</button>
+                <span>${p.qty}</span>
+                <button class="qty-btn" onclick="updateQty(${p.id}, 'inc')">+</button>
+              </div>
+
+              <span class="remove-btn" onclick="removeItem(${p.id})">Remove</span>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("totalBox").textContent = "Total: ₹" + total;
+    });
+}
+
+// ------------------------- Update Quantity -------------------------
+function updateQty(id, action){
+  fetch(`/cart/update/${id}`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ action })
+  }).then(() => loadCart());
+}
+
+// ------------------------- Remove Item -------------------------
+function removeItem(id){
+  fetch(`/cart/remove/${id}`, { method:"POST" })
+    .then(() => loadCart());
+}
+
+// Load cart on page load
+loadCart();
+</script>
+
+</body>
+</html>

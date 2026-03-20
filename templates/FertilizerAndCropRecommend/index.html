@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kisaanly - Fertilizer & Crop Recommendation</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+    :root {
+      --green: #2e8b57;
+      --dark-green: #1b5e20;
+      --light-green: #f1f8f4;
+      --white: #ffffff;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80")
+        no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(4px);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(46, 139, 87, 0.9);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      animation: fadeDown 0.8s ease-in;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-top: 10px;
+    }
+
+    /* Back to Home */
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: var(--green);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--dark-green);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 950px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+      backdrop-filter: blur(3px);
+      animation: fadeIn 1s ease-in;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--green);
+      outline: none;
+      box-shadow: 0 0 6px rgba(46, 139, 87, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--green), var(--dark-green));
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(46, 139, 87, 0.3);
+    }
+
+    .highlight {
+      background: #f9fff9;
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-top: 20px;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    .tip {
+      background: #fff8e1;
+      border-left: 5px solid #f4c542;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .tip:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.7);
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 28px; }
+      .container { margin: 20px; padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌾 Fertilizer & Crop Recommendation</h1>
+    <p>Personalized guidance based on your soil and crop information.</p>
+    <button class="home-btn" onclick="window.location.href='/'">🏠 Back to Home</button>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>🧮 Field Information</h2>
+      <form id="farmForm">
+        <label for="crop">Current or Planned Crop</label>
+        <select id="crop" required>
+          <option value="rice">Rice</option>
+          <option value="wheat">Wheat</option>
+          <option value="maize">Maize (Corn)</option>
+          <option value="sugarcane">Sugarcane</option>
+          <option value="cotton">Cotton</option>
+          <option value="vegetables">Vegetables</option>
+          <option value="pulses">Pulses / Legumes</option>
+        </select>
+
+        <label for="soil">Soil Type</label>
+        <select id="soil">
+          <option value="loam">Loamy</option>
+          <option value="clay">Clay</option>
+          <option value="sandy">Sandy</option>
+          <option value="silty">Silty</option>
+        </select>
+
+        <label for="lastCrop">Previous Crop (Last Season)</label>
+        <select id="lastCrop">
+          <option value="none">None / Fallow</option>
+          <option value="rice">Rice</option>
+          <option value="wheat">Wheat</option>
+          <option value="maize">Maize</option>
+          <option value="pulses">Pulses / Legumes</option>
+          <option value="vegetables">Vegetables</option>
+          <option value="cotton">Cotton</option>
+        </select>
+
+        <label for="nitrogen">Soil Nitrogen (N) Level (ppm)</label>
+        <input type="number" id="nitrogen" placeholder="e.g. 150">
+
+        <label for="phosphorus">Soil Phosphorus (P) Level (ppm)</label>
+        <input type="number" id="phosphorus" placeholder="e.g. 30">
+
+        <label for="potassium">Soil Potassium (K) Level (ppm)</label>
+        <input type="number" id="potassium" placeholder="e.g. 120">
+
+        <button type="button" onclick="generateRecommendations()">🌿 Get Recommendations</button>
+      </form>
+
+      <div id="output" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>🌱 Smart Farmer Tips</h2>
+      <div class="tip">✅ Plant <strong>pulses or legumes</strong> after cereals to improve soil nitrogen.</div>
+      <div class="tip">💧 Sandy soils lose nutrients quickly — apply fertilizers in small doses.</div>
+      <div class="tip">⚠️ Avoid growing the same crop every season to prevent pest issues.</div>
+    </div>
+  </div>
+
+  <footer>© 2025 Kisaanly | Smart Farming Assistant for Indian Farmers</footer>
+
+  <script>
+const cropData = {
+  rice: { n: 100, p: 50, k: 50, tip: 'Apply nitrogen in 3 splits: tillering, panicle initiation, and flowering.' },
+  wheat: { n: 120, p: 40, k: 40, tip: 'Top-dress nitrogen at tillering and booting for higher yield.' },
+  maize: { n: 140, p: 60, k: 60, tip: 'Apply half nitrogen at sowing, half at knee-high stage.' },
+  sugarcane: { n: 150, p: 60, k: 120, tip: 'Add organic manure before planting for long duration crops.' },
+  cotton: { n: 80, p: 40, k: 40, tip: 'Potassium improves fiber quality — don’t skip it.' },
+  vegetables: { n: 100, p: 50, k: 80, tip: 'Mix compost or cow dung before sowing to boost yield.' },
+  pulses: { n: 20, p: 30, k: 40, tip: 'Pulses fix nitrogen; use minimal chemical N.' }
+};
+
+function generateRecommendations() {
+  const crop = document.getElementById("crop").value;
+  const soil = document.getElementById("soil").value;
+  const last = document.getElementById("lastCrop").value;
+  const Nppm = Number(document.getElementById("nitrogen").value) || 0;
+  const Pppm = Number(document.getElementById("phosphorus").value) || 0;
+  const Kppm = Number(document.getElementById("potassium").value) || 0;
+
+  const rec = cropData[crop];
+
+  // Convert ppm to approx kg/ha using factor (~2.2 for top 15cm soil, average bulk density)
+  const Nsoil = Nppm * 2.2 * 0.1;
+  const Psoil = Pppm * 2.2 * 0.1;
+  const Ksoil = Kppm * 2.2 * 0.1;
+
+  let needN = Math.max(0, rec.n - Nsoil);
+  let needP = Math.max(0, rec.p - Psoil);
+  let needK = Math.max(0, rec.k - Ksoil);
+
+  // Adjust based on soil type
+  if (soil === "sandy") { needN *= 1.2; needK *= 1.1; }
+  if (soil === "clay") { needN *= 0.9; }
+
+  const rotations = [];
+  if (last === "pulses" && ["wheat", "rice", "maize"].includes(crop)) {
+    rotations.push("✅ Good rotation: pulses improved nitrogen for your cereal crop.");
+  }
+  if (last === crop && last !== "none") {
+    rotations.push("⚠️ Avoid repeating the same crop to prevent pests and nutrient loss.");
+  }
+  rotations.push("🌿 Rotate cereals with pulses or oilseeds to maintain soil fertility.");
+  rotations.push("🌾 Use deep-rooted crops after shallow ones for better soil structure.");
+
+  const output = document.getElementById("output");
+  output.innerHTML = `
+    <div class='highlight'>
+      <h3>📊 Fertilizer Recommendation</h3>
+      <ul>
+        <li><strong>Nitrogen (N):</strong> ${Math.round(needN)} kg/ha</li>
+        <li><strong>Phosphorus (P):</strong> ${Math.round(needP)} kg/ha</li>
+        <li><strong>Potassium (K):</strong> ${Math.round(needK)} kg/ha</li>
+      </ul>
+      <p><strong>Tip:</strong> ${rec.tip}</p>
+    </div>
+    <div class='highlight'>
+      <h3>🔄 Crop Rotation Advice</h3>
+      <ul>${rotations.map(r => `<li>${r}</li>`).join('')}</ul>
+    </div>
+    <button onclick='downloadPlan()'>📥 Download My Plan</button>
+  `;
+}
+
+function downloadPlan() {
+  const html = document.getElementById('output').innerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'MyFieldPlan.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

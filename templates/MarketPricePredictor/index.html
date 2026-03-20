@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Market Price Predictor — Kisaanly</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --green:#0b6623;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg: linear-gradient(180deg,#eef8ef 0%, #f6fff6 100%);
+      --glass: rgba(255,255,255,0.7);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    body{
+    margin:0;
+    font-family:Inter, Poppins, system-ui;
+    background: url("https://media.istockphoto.com/id/1292520980/photo/smart-sprinkler-functioning-in-green-agriculture-fields-and-watering-in-greenish-fields-with.webp?a=1&b=1&s=612x612&w=0&k=20&c=fmTEEnWTM-oHziZ-4TTNYfH38v4jlPDOOdJ67Bhnfwk=") no-repeat center center fixed;
+    background-size: cover;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    color:#123;
+}
+
+    /* subtle overlay */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:linear-gradient(rgba(5,30,10,0.45), rgba(5,30,10,0.35));
+      z-index:0;
+    }
+
+    .wrap{
+    width:100%;
+    max-width:1200px;
+    background: rgba(255,255,255,0.28);   /* More transparent */
+    backdrop-filter: blur(18px);          /* Stronger blur */
+    -webkit-backdrop-filter: blur(18px);
+    border-radius:25px;
+    box-shadow:0 15px 45px rgba(0,0,0,0.35);
+    overflow:hidden;
+    padding:5px;
+    display:grid;
+    grid-template-columns: 420px 1fr;
+}
+
+
+    /* LEFT - form */
+    .left{
+      padding:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,255,250,0.85));
+      border-right:1px solid rgba(3,10,6,0.04);
+    }
+    .left h2{
+      margin:0 0 8px 0;
+      color:var(--green);
+      font-size:22px;
+    }
+    .left p.sub{ margin:0 0 18px 0; color:var(--muted); font-size:14px; }
+
+    label{ display:block; margin-top:10px; margin-bottom:6px; font-weight:600; font-size:13px; color:#234; }
+    select, input{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #d6e6d6;
+      font-size:14px;
+      background:white;
+    }
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+    .btn-row{ display:flex; gap:10px; margin-top:14px; align-items:center; }
+    button.primary{
+      background:var(--green);
+      color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700;
+    }
+    button.ghost{
+      background:transparent; border:1px solid rgba(0,0,0,0.06); padding:10px 14px; border-radius:10px; cursor:pointer;
+    }
+
+    /* Right panel - output + chart */
+    .right{
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.result-card{
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius:18px;
+    padding:20px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+    .result-left { display:flex; flex-direction:column; gap:6px; }
+    .result-left .k { color:var(--muted); font-size:13px; }
+    .result-left .v { font-weight:800; font-size:20px; color:var(--green); }
+    .trend { font-weight:700; font-size:18px; }
+
+    /* Chart area */
+   .chart-wrap{
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.18);
+}
+
+    canvas { width:100% !important; height:320px !important; }
+
+    /* helper text */
+    .help { color:var(--muted); font-size:13px; margin-top:6px; }
+
+    /* responsive */
+    @media(max-width:980px){
+      .wrap{ grid-template-columns:1fr; }
+      .left{ order:2 }
+      .right{ order:1 }
+      canvas{ height:260px !important; }
+    }
+
+.back-top-btn{
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    color: #0b6623;
+    font-weight: 600;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.3);
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    z-index: 9999; /* IMPORTANT */
+    transition:0.2s ease;
+}
+
+.back-top-btn:hover{
+    background:rgba(255,255,255,0.85);
+    transform:scale(1.05);
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <a href="/" class="back-top-btn">← Back</a>
+  <div class="wrap">
+    <!-- LEFT: inputs -->
+    <div class="left">
+    
+
+
+      <h2>Market Price Predictor</h2>
+      <p class="sub">Choose state / district / commodity and supply last two known prices (or leave blank to use recorded history).</p>
+
+      <form id="predict-form">
+        <label for="state">State</label>
+        <select id="state" name="state" required>
+          <option value="">-- Select State --</option>
+        </select>
+
+        <label for="district">District</label>
+        <select id="district" name="district" required>
+          <option value="">-- Select District --</option>
+        </select>
+
+        <label for="commodity">Commodity</label>
+        <select id="commodity" name="commodity" required>
+          <option value="">-- Select Commodity --</option>
+          {% for c in commodities %}
+            <option value="{{ c|e }}">{{ c|e }}</option>
+          {% endfor %}
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <label for="p16">Price (Day -2)</label>
+            <input id="p16" name="p16" placeholder="e.g. 1500" inputmode="numeric" />
+          </div>
+          <div>
+            <label for="p17">Price (Day -1)</label>
+            <input id="p17" name="p17" placeholder="e.g. 1600" inputmode="numeric" />
+          </div>
+          <div>
+            <label>MSP (Rs/Quintal)</label>
+            <input type="number" id="msp" name="msp" placeholder="Enter MSP" required>
+
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button type="submit" class="primary">Predict Price</button>
+          <button type="button" class="ghost" id="use-history">Use Recorded History</button>
+        </div>
+
+        <p class="help">Tip: If you leave day inputs empty, the server will use stored last prices for that commodity (if available).</p>
+      </form>
+
+      <div style="margin-top:18px; font-size:13px; color:var(--muted);">
+        Want CSV or more? Add models to the server and this UI will plot historical trends automatically.
+      </div>
+    </div>
+
+    <!-- RIGHT: output & chart -->
+    <div class="right">
+      <div class="result-card">
+        <div class="result-left">
+          <div class="k">Commodity</div>
+          <div id="out-commodity" class="v">—</div>
+        </div>
+
+        <div style="text-align:right;">
+          <div class="k">Predicted Price</div>
+          <div id="out-price" class="v">—</div>
+          <div id="out-trend" class="trend" style="color:var(--muted); font-size:13px;">—</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- States & Districts map (use the expanded map you already had) ----------
+    const districtMap = {
+      "Maharashtra": ["Mumbai","Pune","Nashik","Nagpur","Kolhapur","Aurangabad","Thane","Satara","Sangli","Jalgaon","Beed","Solapur"],
+      "Gujarat": ["Ahmedabad","Surat","Vadodara","Rajkot","Bhavnagar","Gandhinagar","Jamnagar","Kutch","Navsari","Patan"],
+      "Rajasthan": ["Jaipur","Udaipur","Jodhpur","Ajmer","Bikaner","Alwar","Kota","Barmer","Chittorgarh","Sikar"],
+      "Madhya Pradesh": ["Indore","Bhopal","Gwalior","Ujjain","Jabalpur","Sagar","Ratlam","Dewas","Rewa","Chhindwara"],
+      "Karnataka": ["Bengaluru","Mysuru","Mangaluru","Hubli","Dharwad","Belagavi","Shivamogga","Ballari","Tumakuru","Udupi"],
+      "Tamil Nadu": ["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Vellore","Thanjavur","Erode","Kanchipuram"],
+      "Kerala": ["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kollam","Kannur","Alappuzha","Kottayam","Palakkad","Malappuram"],
+      "Telangana": ["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam","Ranga Reddy","Adilabad","Medak","Mahbubnagar","Nalgonda"],
+      "Andhra Pradesh": ["Vijayawada","Visakhapatnam","Guntur","Nellore","Kurnool","Kadapa","Rajahmundry","Tirupati","Anantapur","Chittoor"],
+      "Uttar Pradesh": ["Lucknow","Kanpur","Varanasi","Agra","Prayagraj","Ghaziabad","Noida","Meerut","Gorakhpur","Bareilly"],
+      "Bihar": ["Patna","Gaya","Muzaffarpur","Bhagalpur","Nalanda","Darbhanga","Purnea","Arrah","Begusarai","Siwan"],
+      "Haryana": ["Gurugram","Faridabad","Hisar","Sonipat","Karnal","Panipat","Ambala","Rohtak","Rewari","Yamunanagar"],
+      "Punjab": ["Amritsar","Ludhiana","Jalandhar","Patiala","Bathinda","Mohali","Firozpur","Gurdaspur","Hoshiarpur","Ropar"],
+      "Jharkhand": ["Ranchi","Jamshedpur","Dhanbad","Bokaro","Hazaribagh","Deoghar","Giridih","Palamu","Dumka","Godda"],
+      "Odisha": ["Bhubaneswar","Cuttack","Rourkela","Sambalpur","Puri","Balasore","Berhampur","Kendrapara","Koraput","Kalahandi"],
+      "West Bengal": ["Kolkata","Howrah","Darjeeling","Siliguri","Asansol","Durgapur","Hooghly","Nadia","Bardhaman","Murshidabad"],
+      "Assam": ["Guwahati","Silchar","Dibrugarh","Jorhat","Tezpur","Sivasagar","Goalpara","Bongaigaon","Nagaon","Tinsukia"],
+      "Chhattisgarh": ["Raipur","Bilaspur","Durg","Bastar","Korba","Raigarh","Janjgir-Champa","Rajnandgaon","Surguja","Kanker"],
+      "Uttarakhand": ["Dehradun","Haridwar","Nainital","Udham Singh Nagar","Pauri Garhwal","Tehri Garhwal","Chamoli","Almora","Rudraprayag","Pithoragarh"],
+      "Himachal Pradesh": ["Shimla","Mandi","Hamirpur","Kangra","Solan","Una","Bilaspur","Kullu","Chamba","Sirmaur"]
+    };
+
+    // populate states dynamically
+    const stateSel = document.getElementById("state");
+    Object.keys(districtMap).forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s; opt.textContent = s;
+      stateSel.appendChild(opt);
+    });
+
+    // update districts when state changes
+    stateSel.addEventListener("change", function(){
+      const state = this.value;
+      const dsel = document.getElementById("district");
+      dsel.innerHTML = '<option value="">-- Select District --</option>';
+      if(districtMap[state]){
+        districtMap[state].forEach(d => {
+          const o = document.createElement("option"); o.value = d; o.textContent = d;
+          dsel.appendChild(o);
+        });
+      }
+    });
+
+    // chart setup
+    let chart = null;
+    function renderChart(values, labels){
+      const ctx = document.getElementById("chart").getContext("2d");
+      if(chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Price (₹/quintal)",
+            data: values,
+            borderWidth: 3,
+            tension: 0.3,
+            fill:true,
+            backgroundColor: "rgba(11,150,50,0.12)",
+            borderColor: "rgba(11,150,50,0.95)",
+            pointRadius:6
+          }]
+        },
+        options:{
+          plugins:{ legend:{display:false} },
+          scales:{ y:{ beginAtZero:false } }
+        }
+      });
+    }
+
+    // form submit -> call server API
+    document.getElementById("predict-form").addEventListener("submit", async function(e){
+      e.preventDefault();
+      const commodity = document.getElementById("commodity").value;
+const state = document.getElementById("state").value;
+const district = document.getElementById("district").value;
+const p16 = document.getElementById("p16").value.trim();
+const p17 = document.getElementById("p17").value.trim();
+const msp = document.getElementById("msp").value.trim();   // ✅ NEW
+
+if(!commodity){ alert("Please select commodity"); return; }
+
+const payload = { commodity };
+
+if (state) payload.state = state;
+if (district) payload.district = district;
+if (p16) payload.p16 = parseFloat(p16);
+if (p17) payload.p17 = parseFloat(p17);
+
+// ⭐ DO NOT REDECLARE msp — just read it
+let mspValue = document.getElementById("msp").value;
+if (mspValue) payload.msp = parseFloat(mspValue);
+
+
+
+      try{
+        const res = await fetch("/api/predict_price", {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok){
+          const txt = await res.text();
+          throw new Error(`${res.status} ${res.statusText}: ${txt}`);
+        }
+        const data = await res.json();
+
+        // update UI
+        document.getElementById("out-commodity").textContent = data.commodity || "—";
+        document.getElementById("out-price").textContent = data.predicted_price ? `₹ ${data.predicted_price}` : "—";
+        document.getElementById("out-trend").textContent = data.trend ? data.trend : "";
+
+        // chart data: show last_prices + predicted
+        const last = (data.last_prices && Array.isArray(data.last_prices) && data.last_prices.length>0) ? data.last_prices.slice(-3) : [];
+        const chartVals = [...last.map(x => Number(x)), data.predicted_price ? Number(data.predicted_price) : null].filter(v=>v!==null && !Number.isNaN(v));
+        const labels = (last.length ? last.map((_,i)=>`Day -${last.length-i}`) : []).concat(["Predicted"]).slice(-4);
+        renderChart(chartVals, labels);
+      }catch(err){
+        console.error("Error calling prediction API.", err);
+        alert("Error calling prediction API. See console for details.");
+      }
+    });
+
+    // quick use history button: clears manual inputs so server uses stored history
+    document.getElementById("use-history").addEventListener("click", ()=>{
+      document.getElementById("p16").value = "";
+      document.getElementById("p17").value = "";
+      alert("Manual price fields cleared. Click Predict to use recorded history.");
+    });
+
+  </script>
+</body>
+</html>

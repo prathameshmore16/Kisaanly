@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KISAANLY - Smart Farming Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home_style.css') }}"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+
+  <style>
+    /* --- I. NEW DESIGN STYLES --- */
+
+    /* Global Variables and Reset */
+    :root {
+      --color-primary: #38761D; /* Deep Forest Green */
+      --color-secondary: #6AA84F; /* Olive Green */
+      --color-background-dark: #1C3F1B; /* Very Dark Green for sections */
+      --color-text-light: #F1F2F2; /* Off-White/Light Gray */
+      --color-accent: #FFC000; /* Subtle Gold/Yellow for CTA/Accent */
+      --color-card-bg: #2D582D; /* Slightly lighter card background */
+      --color-dark-section: #285127; /* New background for the intro section */
+      --color-dark-green-section: #285127; /* New dark background for projects */
+      --color-contact-bg: #4A7A37; /* New Color for Contact & Footer (Dark Olive Green) */
+      --color-bottom-footer: #254624; /* New Color for Bottom Footer */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--color-text-light);
+      background-color: var(--color-background-dark);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar for Dark Theme */
+    body::-webkit-scrollbar { width: 8px; }
+    body::-webkit-scrollbar-track { background: var(--color-background-dark); }
+    body::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 4px; }
+
+    a {
+      color: var(--color-text-light);
+      text-decoration: none;
+    }
+    
+    /* Header/Navigation Styling */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      z-index: 1000;
+      background: rgba(28, 63, 27, 0.8);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* --- UPDATED: KISAANLY BRAND HEADING --- */
+    .brand {
+      font-size: 2.5rem; /* Made bigger */
+      font-weight: 900; /* Made bolder */
+      color: var(--color-accent); /* Used accent color for pop */
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .brand:hover {
+        color: var(--color-text-light);
+    }
+
+    nav a {
+        margin-left: 25px;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+    }
+    nav a:hover {
+        color: var(--color-accent);
+    }
+
+    /* Hero Section (Retained) */
+    .hero {
+      background-image: url('https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974'); 
+      background-size: cover;
+      background-position: center; 
+      height: 90vh; 
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 5%;
+      position: relative;
+      color: var(--color-text-light);
+    }
+
+    .overlay {
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 600px;
+        padding: 20px 0;
+        text-align: left;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+        font-weight: 300; 
+        color: #F1F2F2;
+        margin-bottom: 5px; 
+        display: block; 
+    }
+    
+    .hero-content h1 {
+        font-size: 4rem; 
+        font-weight: 700;
+        margin-bottom: 0px;
+        color: var(--color-text-light); 
+        display: block;
+    }
+    .hero-content h2 {
+        font-size: 3.5rem; 
+        font-weight: 500;
+        margin-top: -10px; 
+        margin-bottom: 25px;
+        color: var(--color-text-light);
+        text-align: left;
+    }
+    .hero-content .title-group {
+      display: flex;
+      align-items: center;
+    }
+    .hero-content .title-group i {
+        font-size: 2.5rem; 
+        color: var(--color-accent); 
+        margin-left: 10px; 
+        position: relative;
+        top: -10px; 
+    }
+    .hero-description {
+        font-size: 1rem; 
+        font-weight: 300;
+        color: #ddd; 
+        line-height: 1.6;
+        margin-bottom: 40px;
+        max-width: 90%; 
+    }
+    .discover-btn {
+        background-color: var(--color-accent); 
+        color: #333; 
+        padding: 12px 30px;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-shadow: none;
+        display: inline-block;
+        border: none;
+    }
+    .discover-btn:hover {
+        background-color: #ffd866;
+        transform: translateY(-2px);
+    }
+    /* End Hero Section Styles */
+    
+    /* General Section Styling */
+    section {
+        padding: 80px 5%;
+    }
+    section h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: var(--color-secondary);
+    }
+
+    /* Introduction Section (Retained) */
+    #about-us {
+      background-color: var(--color-dark-section); 
+      padding: 100px 5%;
+    }
+
+    .about-container {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-image-col {
+      flex: 1;
+      position: relative;
+      min-width: 400px; 
+    }
+
+    .about-image-col img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    
+    .stats-card {
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      background-color: var(--color-secondary); 
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      color: var(--color-background-dark); 
+      min-width: 250px;
+    }
+
+    .stats-card i {
+      font-size: 2.5rem;
+      margin-right: 15px;
+      color: #fff; 
+    }
+
+    .stats-card .stats-text strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+    }
+    .stats-card .stats-text span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #eee;
+    }
+
+
+    .about-content-col {
+      flex: 1.5;
+      text-align: left;
+    }
+
+    .about-tagline {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .about-content-col h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-text-light);
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .about-content-col h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .about-content-col p {
+      font-size: 1rem;
+      color: #ddd;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .about-points {
+      list-style: none;
+      padding: 0;
+    }
+    .about-points li {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: var(--color-text-light);
+      display: flex;
+      align-items: flex-start;
+      font-weight: 500;
+    }
+    .about-points li i {
+      color: var(--color-accent);
+      margin-right: 15px;
+      font-size: 1.2rem;
+      position: relative;
+      top: 3px;
+    }
+
+    /* Featured Tools Section (Retained) */
+    #featured-tools {
+      background-color: var(--color-background-dark); 
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .featured-header .sub-title {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--color-secondary);
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .featured-header h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-text-light);
+        margin-top: 0;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+
+    .tool-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .tool-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        text-decoration: none;
+        color: var(--color-text-light);
+    }
+
+    .tool-icon-box {
+        width: 120px;
+        height: 120px;
+        background-color: var(--color-card-bg); 
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 10px;
+        transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .tool-icon-box:hover {
+        background-color: var(--color-primary); 
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+    }
+    
+    .tool-icon-box i {
+        font-size: 3.5rem; 
+        color: var(--color-accent); 
+    }
+    
+    .tool-link span {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #ddd;
+        transition: color 0.3s;
+    }
+    .tool-link:hover span {
+        color: var(--color-accent);
+    }
+
+    /* E-COMMERCE CTA SECTION STYLES (Retained) */
+    #ecommerce-cta {
+      background-image: url('https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974'); /* Placeholder image of rice fields */
+      background-size: cover;
+      background-position: center;
+      height: 60vh; 
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden; 
+    }
+
+    #ecommerce-cta .overlay {
+        background: linear-gradient(to right, rgba(28, 63, 27, 0.8) 0%, rgba(28, 63, 27, 0.4) 50%, rgba(28, 63, 27, 0.2) 100%);
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 1;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 2; 
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 5%;
+        width: 100%;
+        color: var(--color-text-light);
+    }
+
+    .cta-text {
+        max-width: 50%; 
+        text-align: left;
+    }
+
+    .cta-text h3 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--color-text-light);
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .cta-text p {
+        font-size: 1rem;
+        color: #ddd;
+        line-height: 1.6;
+        font-weight: 300;
+    }
+
+    .cta-button-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex-shrink: 0; 
+    }
+
+    .market-btn {
+        width: 100px; 
+        height: 100px;
+        background-color: var(--color-accent);
+        border-radius: 50%; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .market-btn:hover {
+        background-color: #ffd866;
+        transform: scale(1.05);
+    }
+
+    .market-btn i {
+        font-size: 3.5rem; 
+        color: var(--color-background-dark); 
+    }
+
+    .market-btn-label {
+        margin-top: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-text-light);
+        text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    /* --- CUSTOM SLIDER STYLES (MATCHING IMAGE_972C42.PNG) --- */
+    #insights-carousel {
+      background-color: var(--color-background-dark);
+      border-top: 1px solid #222;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 30px; /* Increased gap */
+      overflow-x: scroll;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 10px 0 20px 0;
+    }
+    
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .insights-card {
+      min-width: 300px;
+      height: 250px;
+      background: var(--color-card-bg); 
+      color: var(--color-text-light);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #444;
+    }
+    
+    .insights-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    }
+
+    .card-top-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      /* Adjusted gradient to be more dramatic, pushing content to bottom */
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.1) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end; /* Push content to the bottom */
+      padding: 20px;
+    }
+
+    .card-background-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.6;
+        transition: opacity 0.3s;
+    }
+    
+    .insights-card:hover .card-background-image {
+        opacity: 0.8;
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        color: var(--color-accent);
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card-title {
+        font-size: 1.5rem; /* Made bigger */
+        font-weight: 700;
+        color: var(--color-text-light);
+        margin-top: 0;
+        margin-bottom: 0; /* Removed bottom margin */
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); /* Added shadow for visibility */
+    }
+    
+    /* Removed card-description CSS as per request */
+    /* .card-description { ... } */
+    /* --- END CUSTOM SLIDER STYLES --- */
+
+
+    /* Features Section - Icon Box Style (Retained) */
+    .features {
+        background-color: var(--color-background-dark);
+        padding-top: 0; 
+    }
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .feature-card {
+        background: var(--color-card-bg); 
+        border: 1px solid #2E4E2C;
+        padding: 25px;
+        border-radius: 8px;
+        transition: transform 0.3s, background 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+    .feature-card:hover {
+        background: var(--color-primary);
+        transform: translateY(-5px);
+    }
+    .feature-card i {
+        font-size: 2.5rem;
+        color: var(--color-accent); 
+        margin-bottom: 10px;
+    }
+    .feature-card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--color-text-light);
+    }
+    .feature-card p {
+        font-size: 0.9rem;
+        color: #c9c9c9;
+    }
+
+    /* --- CONTACT SECTION STYLES (MATCHING IMAGE_96A465.PNG) --- */
+    .contact {
+        background-color: var(--color-contact-bg); /* Dark olive background */
+        text-align: left; 
+        padding: 80px 5%;
+    }
+    
+    .contact-container {
+        display: flex;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 80px;
+        flex-wrap: wrap; 
+    }
+
+    .contact-info-col {
+        flex: 1;
+        min-width: 300px;
+        max-width: 450px;
+        color: var(--color-text-light);
+    }
+
+    .contact-info-col .sub-title {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--color-text-light); 
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .contact-info-col h2 {
+        font-size: 3rem; 
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--color-text-light); 
+        text-align: left; 
+    }
+
+    .contact-info-col p {
+        font-size: 1rem;
+        color: #ddd;
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+    .info-group {
+        margin-bottom: 25px;
+    }
+    .info-group strong {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--color-accent); /* Accent color for labels */
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+    .info-group span {
+        display: block;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--color-text-light);
+        margin-bottom: 3px;
+    }
+
+    .contact-form-col {
+        flex: 1.5;
+        min-width: 300px;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px; 
+        width: 100%; 
+    }
+    
+    .contact-form input, .contact-form textarea {
+        padding: 15px 20px; 
+        border: none; 
+        border-radius: 5px;
+        background-color: var(--color-card-bg); /* Darker input background */
+        color: var(--color-text-light);
+        outline: none;
+        font-size: 1rem;
+        width: 100%; 
+        box-sizing: border-box;
+    }
+    .contact-form textarea {
+        resize: vertical;
+        height: 150px; 
+    }
+
+    .contact-form input::placeholder, .contact-form textarea::placeholder {
+        color: #b0b0b0;
+    }
+
+    .contact-form button {
+        background-color: var(--color-accent);
+        color: #333; 
+        padding: 15px 30px; 
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+        align-self: flex-start; 
+        width: auto; 
+    }
+    .contact-form button:hover {
+        background-color: #ffd866;
+        transform: translateY(-1px);
+    }
+    /* --- END CONTACT SECTION STYLES --- */
+
+    /* Pre-Footer CTA (Golden Gradient Box) */
+    #pre-footer-cta {
+        background: linear-gradient(90deg, #C1A27A 0%, #D4AF37 50%, #C1A27A 100%); 
+        padding: 40px 5%;
+        text-align: center;
+        color: #333; 
+    }
+
+    #pre-footer-cta .cta-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    #pre-footer-cta h3 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #111;
+    }
+
+    #pre-footer-cta p {
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 25px;
+    }
+
+    /* --- UPDATED: CTA BUTTON STYLE (UNIQUE ARROW) --- */
+    #pre-footer-cta .cta-btn {
+        background-color: var(--color-primary); 
+        color: var(--color-text-light);
+        padding: 15px 40px; 
+        border-radius: 50px; 
+        font-weight: 700;
+        transition: all 0.3s;
+        display: inline-flex; /* Use flex to align text and icon */
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
+        text-transform: uppercase;
+        font-size: 1rem;
+    }
+
+    #pre-footer-cta .cta-btn i {
+        margin-left: 10px;
+        transition: transform 0.3s;
+    }
+
+    #pre-footer-cta .cta-btn:hover {
+        background-color: var(--color-secondary); 
+        transform: translateY(-3px) scale(1.05); 
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    #pre-footer-cta .cta-btn:hover i {
+        transform: translateX(5px); /* Slide the arrow on hover */
+    }
+    /* --- END PRE-FOOTER CTA STYLES --- */
+
+
+    /* --- NEW FOOTER STYLES --- */
+    #main-footer {
+        background-color: var(--color-contact-bg); 
+        padding: 80px 5% 0; 
+        color: var(--color-text-light);
+    }
+
+    .footer-top {
+        padding-bottom: 60px;
+    }
+
+    .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+    }
+
+    .footer-col {
+        flex-basis: 30%; 
+        min-width: 250px;
+    }
+    
+    .footer-col.links-col {
+        flex-basis: 20%;
+        min-width: 150px;
+    }
+
+    .footer-col h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--color-text-light);
+    }
+
+    .footer-col p {
+        font-size: 0.95rem;
+        color: #ddd;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .social-links a {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        margin-right: 10px;
+        color: #fff;
+        transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    .social-links a:hover {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        color: #333;
+    }
+    
+    .footer-links ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: #ddd;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover {
+        color: var(--color-accent);
+    }
+
+    /* Newsletter Column */
+    .newsletter-col {
+        max-width: 300px;
+    }
+    .newsletter-col h3 {
+        margin-bottom: 10px;
+    }
+    .newsletter-col p {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        background-color: var(--color-card-bg);
+        color: var(--color-text-light);
+        outline: none;
+        font-size: 0.9rem;
+    }
+    .newsletter-form input::placeholder {
+        color: #b0b0b0;
+    }
+
+    .newsletter-form button {
+        background-color: var(--color-accent);
+        color: #333;
+        padding: 0 20px;
+        border: none;
+        border-radius: 0 5px 5px 0;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+    .newsletter-form button:hover {
+        background-color: #ffd866;
+    }
+
+    /* Copyright Bar */
+    .footer-bottom {
+        background-color: var(--color-bottom-footer); 
+        padding: 20px 5%;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    .footer-bottom-content {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+    }
+
+    .footer-bottom-links a {
+        color: #999;
+        margin-left: 20px;
+        transition: color 0.3s;
+    }
+    .footer-bottom-links a:hover {
+        color: var(--color-accent);
+    }
+
+    /* Footer Cleanup (Removing old footer) */
+    footer:not(#main-footer) {
+        display: none;
+    }
+
+    /* Chatbot Styles (Retained) */
+    .chatbot-container {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 9000;
+    }
+    .chatbot-hint {
+      position: relative;
+      background: #000;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 2s ease forwards, fadeOut 1s ease 6s forwards;
+      margin-bottom: 10px;
+      margin-right: 10px;
+    }
+
+    .chatbot-hint::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      right: 15px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: #000 transparent transparent transparent;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    .chatbot-btn {
+      background: none;
+      border: none;
+      font-size: 75px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      line-height: 1;
+    }
+
+    .chatbot-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      width: 330px;
+      height: 420px;
+      background-color: #111;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      animation: slideUp 0.3s ease;
+      color: white;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .chatbot-header {
+      background: var(--color-primary); 
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-weight: 600;
+      font-size: 17px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .close-chat {
+      position: absolute;
+      right: 10px;
+      top: 5px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .chatbot-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #000;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary) #111;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 80%;
+      line-height: 1.4;
+      word-wrap: break-word;
+      font-size: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-msg {
+      background: var(--color-secondary);
+      color: white;
+      align-self: flex-end;
+    }
+
+    .bot-msg {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      align-self: flex-start;
+      border: 1px solid #333;
+    }
+
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid #333;
+      background-color: #111;
+    }
+    .chatbot-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      outline: none;
+      background-color: #000;
+      color: white;
+    }
+    .chatbot-input input::placeholder {
+      color: #aaa;
+    }
+    .chatbot-input button {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .chatbot-input button:hover {
+      background: var(--color-secondary);
+    }
+    
+    /* Carousel styling (applies to both carousels now) */
+    .carousel {
+      overflow: hidden;
+      cursor: grab;
+      position: relative;
+      width: 100%;
+      padding: 10px 0;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: scroll;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 20px; /* Space for the scroll bar if visible */
+    }
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2 class="brand">Kisaanly</h2>
+    <nav>
+        <a href="#about-us">About</a>
+        <a href="#featured-tools">Tools</a>
+        <a href="#ecommerce-cta">Marketplace</a> 
+        <a href="#insights-carousel">Insights</a>
+        <a href="FAQs">FAQs</a>
+        <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Original & Natural</p>
+      <div class="title-group">
+        <h1>Kisaanly </h1>
+        <i class="fas fa-leaf"></i>
+      </div>
+      <h2>Smart Farming For Every Farmer</h2>
+      <p class="hero-description">Empowering farmers with **AI-driven insights** for better yields, disease detection, and market price predictions. Grow smarter, not harder.</p>
+      <a href="#featured-tools" class="discover-btn">Discover Solutions</a>
+    </div>
+  </section>
+
+  <section id="about-us">
+    <div class="about-container">
+      
+      <div class="about-image-col">
+        <img src="https://images.unsplash.com/photo-1505471768190-275e2ad7b3f9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmFybWVyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Farmers walking through corn field">
+        <div class="stats-card">
+          <i class="fas fa-seedling"></i>
+          <div class="stats-text">
+            <strong>125K+</strong>
+            <span>With Love Kisaanly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content-col">
+        <p class="about-tagline">OUR VISION & MISSION</p>
+        <h3>Revolutionizing Agriculture with Data-Driven Growth</h3> 
+        <h4>We're the Leader in Smart Farming Technology</h4>
+        <p>Kisaanly is dedicated to bridging the technology gap for farmers globally. We provide a comprehensive suite of AI tools designed to optimize farm management, reduce risks, and ensure sustainable practices, turning traditional farming into smart, profitable ventures.</p>
+
+        <ul class="about-points">
+          <li><i class="fas fa-check-circle"></i> Precision recommendations based on local soil data.</li>
+          <li><i class="fas fa-check-circle"></i> Instant diagnosis for over **20+ crop diseases**.</li>
+          <li><i class="fas fa-check-circle"></i> Access to the latest government schemes and market trends.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="featured-tools">
+    <div class="featured-header">
+        <p class="sub-title">Quick Access Tools</p>
+        <h2>Our Core AI Solutions</h2>
+    </div>
+    
+    <div class="tool-grid">
+      
+      <a href="/CropDiseasePrediction" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-microscope"></i> 
+        </div>
+        <span>Disease Detection</span>
+      </a>
+
+      <a href="/FertilizerAndCropRecommend" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-vial"></i> 
+        </div>
+        <span>Soil & Fertilizer Rec.</span>
+      </a>
+
+      <a href="/MarketPricePredictor" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <span>Market Price Predictor</span>
+      </a>
+
+      <a href="/WeatherAdvisory" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-cloud-sun-rain"></i>
+        </div>
+        <span>Weather Advisory</span>
+      </a>
+
+      <a href="/GovSubsidy" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-hand-holding-usd"></i>
+        </div>
+        <span>Govt. Subsidies</span>
+      </a>
+
+      <a href="/FinancialPlanner" class="tool-link">
+        <div class="tool-icon-box">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <span>Financial Planner</span>
+      </a>
+
+    </div>
+  </section>
+
+<section id="ecommerce-cta">
+    <div class="overlay"></div>
+    <div class="cta-content">
+        <div class="cta-text">
+            <h3>Nurturing Growth: Agriculture's Future in Maharashtra</h3>
+            <p>Discover Kisaanly's integrated marketplace, connecting farmers directly with buyers and providing access to quality produce, seeds, and equipment across Maharashtra. Empowering local agriculture for a prosperous tomorrow.</p>
+        </div>
+        <div class="cta-button-group">
+            <a href="/market" class="market-btn">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+            <span class="market-btn-label">Visit Marketplace</span>
+        </div>
+    </div>
+  </section>
+
+
+  <!-- --- UPDATED INSIGHTS CAROUSEL SECTION (7 CARDS, NEW DESIGN - NO DESCRIPTION) --- -->
+  <section id="insights-carousel" class="slider-section">
+    <h2>Transforming Farming with Technology 🚜</h2>
+    <div class="carousel" id="insightsCarousel">
+      <div class="carousel-track" id="insightsTrack">
+        
+        <!-- CARD 1: Disease Detection -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://images.unsplash.com/photo-1732135923736-f70e07953179?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGVhZiUyMGRpc2Vhc2VzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Disease Detection">
+            <div class="card-top-layer">
+                <h3 class="card-title">Disease Detection</h3>
+                <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 2: Market Price Predictor -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://images.unsplash.com/photo-1512228404720-d33dc6c57a49?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHByaWNlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Market Price">
+            <div class="card-top-layer">
+                <h3 class="card-title">Market Price Predictor</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 3: Fertilizer & Crop Rec. -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://plus.unsplash.com/premium_photo-1664297279674-e096752abf47?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZmVydGlsaXplcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900" alt="Fertilizer">
+            <div class="card-top-layer">
+                <h3 class="card-title">Soil & Fertilizer Rec.</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 4: Weather Advisory -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://plus.unsplash.com/premium_photo-1661963896259-7b183a79005c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGZhcm0lMjB3ZWF0aGVyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Weather">
+            <div class="card-top-layer">
+                <h3 class="card-title">Weather Advisory</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 5: Govt. Subsidies -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://plus.unsplash.com/premium_photo-1682092055821-6f31d8edb895?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8ZmFybWluZyUyMG1vbmV5fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Subsidies">
+            <div class="card-top-layer">
+                <h3 class="card-title">Govt. Subsidies</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 6: E-Commerce -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://images.unsplash.com/photo-1708794666324-85ad91989d20?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZmFybWluZyUyMGVjb21tZXJjZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900" alt="E-Commerce">
+            <div class="card-top-layer">
+                <h3 class="card-title">Agri Marketplace</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+        <!-- CARD 7: Financial Planner -->
+        <div class="insights-card">
+            <img class="card-background-image" src="https://plus.unsplash.com/premium_photo-1661832757378-019b1dc4de70?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZmFybWluZyUyMG1vbmV5fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Financial">
+            <div class="card-top-layer">
+                <h3 class="card-title">Financial Planner</h3>
+                 <!-- Removed description -->
+            </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- --- END UPDATED INSIGHTS CAROUSEL SECTION --- -->
+
+  <section id="features" class="features">
+    <h2>Our Smart Farming Tools 🌱</h2>
+    <div class="feature-grid">
+      <a href="/CropDiseasePrediction" class="feature-card">
+        <i class="fas fa-leaf"></i>
+        <h3>Crop Disease Detection</h3>
+        <p>Upload leaf images to get disease diagnosis and remedies instantly.</p>
+      </a>
+      <a href="/MarketPricePredictor" class="feature-card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Market Price Predictor</h3>
+        <p>Predict crop prices in local markets to plan better investments.</p>
+      </a>
+      <a href="/WeatherAdvisory" class="feature-card">
+        <i class="fas fa-cloud-sun-rain"></i>
+        <h3>Weather Advisory</h3>
+        <p>Receive daily forecasts and crop-specific, actionable suggestions.</p>
+      </a>
+      <a href="/ECommerce" class="feature-card">
+        <i class="fas fa-store"></i>
+        <h3>E-Commerce</h3>
+        <p>Buy or sell high-quality seeds, fertilizers, and farming equipment.</p>
+      </a>
+      <a href="/GovSubsidy" class="feature-card">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h3>Government Subsidies</h3>
+        <p>Explore schemes and financial benefits tailored for your crops.</p>
+      </a>
+      <a href="/FertilizerAndCropRecommend" class="feature-card">
+        <i class="fas fa-vial"></i>
+        <h3>Fertilizer & Crop Recommendation</h3>
+        <p>Personalized suggestions based on soil, climate, and local data.</p>
+      </a>
+      <a href="/FinancialPlanner" class="feature-card">
+        <i class="fas fa-calculator"></i>
+        <h3>Financial Planner</h3>
+        <p>Plan your farm finances, manage expenses, and track profits smartly.</p>
+      </a>
+      <a href="/FAQs" class="feature-card">
+        <i class="fas fa-question-circle"></i>
+        <h3>Farming FAQs</h3>
+        <p>Find quick answers to common and complex farming-related questions.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- --- UPDATED CONTACT SECTION --- -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+        
+        <div class="contact-info-col">
+            <p class="sub-title">CONTACT NOW</p>
+            <h2>GET IN TOUCH NOW</h2>
+            <p>Ready to boost your yield and profitability? Contact our support team for a free consultation or technical assistance with any of our smart tools.</p>
+
+            <div class="info-group">
+                <strong>PHONE</strong>
+                <span>+919168689291</span>
+                <span>+918600841899</span>
+                <span>+919096540521</span>
+            </div>
+            
+            <div class="info-group">
+                <strong>EMAIL</strong>
+                <span>falgunic183@gmail.com</span>
+                <span>suchakkrisha@gmail.com</span>
+                <span>prathameshmore.in@gmail.com</span>
+            </div>
+
+            <div class="info-group">
+                <strong>ADDRESS</strong>
+                <span>Bandra East, Mumbai.</span>
+            </div>
+
+        </div>
+
+        <div class="contact-form-col">
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="text" placeholder="Phone Number" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit">SEND MESSAGE</button>
+            </form>
+        </div>
+    </div>
+  </section>
+  <!-- --- END UPDATED CONTACT SECTION --- -->
+
+  <!-- --- NEW PRE-FOOTER CTA/QUOTE BOX (UPDATED BUTTON WITH ARROW) --- -->
+  <section id="pre-footer-cta">
+    <div class="cta-content">
+        <h3>"The future of farming is smart, sustainable, and profitable."</h3>
+        <p>Join the Kisaanly movement and harness the power of AI for your crops.</p>
+        <a href="#featured-tools" class="cta-btn">
+            Start Smart Farming Today 
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+  </section>
+  <!-- --- END PRE-FOOTER CTA --- -->
+
+
+  <!-- --- NEW FOOTER SECTION --- -->
+  <footer id="main-footer">
+    
+    <div class="footer-top">
+        <div class="footer-grid">
+            
+            <div class="footer-col about-col">
+                <h3>Kisaanly</h3>
+                <p>Kisaanly is an AI-powered platform dedicated to empowering farmers with data-driven insights, disease detection, and direct market access for profitable and sustainable agriculture.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col links-col footer-links">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="#">New Projects</a></li>
+                    <li><a href="#featured-tools">Our Services</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#about-us">About Us</a></li>
+                    <li><a href="#contact">Contact us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our weekly Newsletter and receive updates via email.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your mail here..." required>
+                    <button type="submit">GO</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <span>Copyright &copy;Kisaanly. All Right Reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+  </footer>
+  <!-- --- END NEW FOOTER SECTION --- -->
+
+  <div class="chatbot-container">
+  <div class="chatbot-hint">💬 Hello! I'm your chatbot. Ask me anything!</div>
+  <button class="chatbot-btn" id="chatbotToggle">👨‍🌾</button>
+</div>
+
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      Kisaanly Assistant 🤖
+      <button class="close-chat" id="closeChat">&times;</button>
+    </div>
+    <div class="chatbot-body" id="chatBody">
+      <div class="msg bot-msg">Hi 👋! I'm Kisaanly Bot. How can I help you today?</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <script>
+    // --- JAVASCRIPT LOGIC ---
+
+    // Function to initialize carousel dragging and auto-scroll
+    function initializeCarousel(trackId) {
+        const track = document.getElementById(trackId);
+        if (!track) return;
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        
+        // Use an array to manage touch events for multiple carousels
+        let startTouchX = 0;
+        let startScrollLeft = 0;
+
+        // Mouse Events
+        track.addEventListener('mousedown', (e) => {
+            isDown = true;
+            track.style.cursor = 'grabbing';
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+        });
+
+        track.addEventListener('mouseleave', () => {
+            isDown = false;
+            track.style.cursor = 'grab';
+        });
+
+        track.addEventListener('mouseup', () => {
+            isDown = false;
+            track.style.cursor = 'grab';
+        });
+
+        track.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX) * 1.5; 
+            track.scrollLeft = scrollLeft - walk;
+        });
+
+        // Touch Events for mobile
+        track.addEventListener('touchstart', (e) => {
+            startTouchX = e.touches[0].pageX;
+            startScrollLeft = track.scrollLeft;
+        });
+
+        track.addEventListener('touchmove', (e) => {
+            const x = e.touches[0].pageX;
+            const walk = (x - startTouchX) * 1.5;
+            track.scrollLeft = startScrollLeft - walk;
+        });
+
+        // Auto-scroll every few seconds
+        setInterval(() => {
+          if (!isDown) {
+            // Check if we are near the end
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+              // Scroll back to the start smoothly
+              track.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+              // Scroll by a fixed amount (e.g., 300px)
+              track.scrollBy({ left: 300, behavior: "smooth" });
+            }
+          }
+        }, 4000); 
+    }
+
+    // Initialize the Insights carousel only
+    initializeCarousel('insightsTrack');
+
+
+    // 2. Chatbot functionality (Retained)
+    const chatToggle = document.getElementById("chatbotToggle");
+    const chatWindow = document.getElementById("chatbotWindow");
+    const closeChat = document.getElementById("closeChat");
+    const sendBtn = document.getElementById("sendBtn");
+    const userInput = document.getElementById("userInput");
+    const chatBody = document.getElementById("chatBody");
+
+    chatToggle.addEventListener("click", () => {
+      chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+    });
+    closeChat.addEventListener("click", () => chatWindow.style.display = "none");
+
+    sendBtn.addEventListener("click", sendMessage);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    async function sendMessage() {
+  const msg = userInput.value.trim();
+  if (!msg) return;
+
+  // Add user message
+  const userMsg = document.createElement("div");
+  userMsg.className = "msg user-msg";
+  userMsg.textContent = msg;
+  chatBody.appendChild(userMsg);
+  userInput.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  // Loading text
+  const loading = document.createElement("div");
+  loading.className = "msg bot-msg";
+  loading.textContent = "Kisaanly Bot is typing...";
+  chatBody.appendChild(loading);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  try {
+    // ✅ Send the message to Flask backend
+    const response = await fetch("/chatbot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg })
+    });
+
+    const data = await response.json();
+
+    // Remove loading
+    chatBody.removeChild(loading);
+
+    // Add bot reply
+    const botMsg = document.createElement("div");
+    botMsg.className = "msg bot-msg";
+    botMsg.textContent = data.reply || "🤖 Sorry, I didn’t get that.";
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  } catch (err) {
+    // Remove loading
+    if (loading.parentNode === chatBody) chatBody.removeChild(loading);
+
+    const errorMsg = document.createElement("div");
+    errorMsg.className = "msg bot-msg";
+    errorMsg.textContent = "⚠️ Connection error! Please try again.";
+    chatBody.appendChild(errorMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+}
+
+
+    // 3. Repeat the hint animation
+    setInterval(() => {
+      const hint = document.querySelector('.chatbot-hint');
+      hint.style.animation = 'none';
+      void hint.offsetWidth; 
+      hint.style.animation = 'fadeInUp 2s ease forwards, fadeOut 1s ease 6s forwards';
+    }, 15000);
+</script>
+
+</body>
+</html>

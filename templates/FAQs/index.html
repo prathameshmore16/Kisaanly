@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kissaanly - FAQs</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      color: #333;
+      overflow-x: hidden;
+      background: url("https://images.unsplash.com/photo-1592158141916-399d9e7d6afc?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmFybXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=900")
+        no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(4px);
+      animation: bgMove 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: center;
+      }
+      100% {
+        background-position: bottom;
+      }
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      text-align: center;
+      background: rgba(11, 102, 35, 0.8);
+      color: white;
+      padding: 70px 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+      animation: fadeDown 1s ease;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Back to Home Button */
+    .home-btn {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: white;
+      color: #0b6623;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-btn:hover {
+      background: #0b6623;
+      color: white;
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .home-btn span {
+      display: inline-block;
+      animation: moveArrow 1s infinite alternate;
+    }
+
+    @keyframes moveArrow {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(4px);
+      }
+    }
+
+    /* FAQ Section */
+    section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #b1f9c5;
+      font-size: 32px;
+      margin-bottom: 40px;
+      font-weight: 700;
+      text-decoration: underline;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* FAQ Card */
+    .faq-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+      padding: 20px 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.4s ease, background 0.4s ease;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideUp 0.6s ease forwards;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .faq-card:nth-child(odd) {
+      animation-delay: 0.2s;
+    }
+    .faq-card:nth-child(even) {
+      animation-delay: 0.4s;
+    }
+
+    .faq-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .faq-question {
+      color: #0b66a3;
+      font-size: 18px;
+      margin: 0;
+      font-weight: 600;
+      position: relative;
+      padding-right: 25px;
+      transition: color 0.3s ease;
+    }
+
+    .faq-question::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      font-size: 22px;
+      color: #0b6623;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-card.active .faq-question::after {
+      content: '−';
+      transform: rotate(180deg);
+    }
+
+    .faq-card.active .faq-question {
+      color: #0b6623;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: #444;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-top: 10px;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .faq-card.active .faq-answer {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(11, 102, 35, 0.9);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: 60px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 30px;
+      }
+      section h2 {
+        font-size: 26px;
+      }
+      .home-btn {
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Kissaanly - FAQs</h1>
+    <button class="home-btn" onclick="window.location.href='/'">
+      🏠 Home <span>→</span>
+    </button>
+  </header>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🌱 What is the main goal of Kissaanly?</h3>
+      <p class="faq-answer">
+        The platform combines AI, Machine Learning, and Data Analytics to help
+        farmers improve crop productivity through disease detection, yield
+        prediction, weather forecasting, financial planning, and access to
+        government schemes.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🤖 How does the AI model detect crop diseases?</h3>
+      <p class="faq-answer">
+        The platform uses image processing with OpenCV and TensorFlow to analyze
+        leaf images. By comparing patterns with trained datasets, it identifies
+        diseases like blight, rust, or leaf spots, and suggests treatments
+        instantly.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">☀️ How does the weather advisory system work?</h3>
+      <p class="faq-answer">
+        It connects with agricultural and meteorological APIs to fetch live
+        weather data. The system then generates advisory messages like
+        irrigation timing, rainfall alerts, or crop protection tips based on
+        local forecasts.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">📊 What data is used for yield and market price prediction?</h3>
+      <p class="faq-answer">
+        Historical crop yield, soil quality, rainfall, and past market trends
+        are analyzed using Scikit-learn ML models to forecast future production
+        and pricing, allowing farmers to make informed planting and selling
+        decisions.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🧮 Does the system help with financial planning for farmers?</h3>
+      <p class="faq-answer">
+        Yes. It offers cost estimation, crop profitability prediction, and loan
+        repayment suggestions based on market insights and government subsidies.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🛒 What is the e-commerce marketplace feature?</h3>
+      <p class="faq-answer">
+        The e-commerce feature enables farmers to buy fertilizers, seeds, and
+        equipment, or sell their produce directly to customers or vendors,
+        eliminating middlemen and increasing profits.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🏛️ How does the Government Scheme Finder work?</h3>
+      <p class="faq-answer">
+        Using Natural Language Processing (NLP), the platform analyzes farmer
+        profiles and recommends government schemes and grants that match their
+        location, crops, and financial needs.
+      </p>
+    </div>
+
+    <div class="faq-card">
+      <h3 class="faq-question">🔒 Is the farmer’s data secure on the platform?</h3>
+      <p class="faq-answer">
+        Yes, all user data is securely stored in encrypted databases. Privacy is
+        ensured through authentication and SSL protocols.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2025 Kissaanly | Empowering Smart Farming with AI & Analytics
+  </footer>
+
+  <!-- ===== JS for Toggle ===== -->
+  <script>
+    const faqCards = document.querySelectorAll(".faq-card");
+    faqCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const isActive = card.classList.contains("active");
+        document
+          .querySelectorAll(".faq-card")
+          .forEach((c) => c.classList.remove("active"));
+        if (!isActive) card.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

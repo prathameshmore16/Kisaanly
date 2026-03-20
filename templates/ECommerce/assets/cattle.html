@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plantix — Cattle Feed</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+    :root {
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2e8b57;
+      --accent-light: #e6f7ef;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111}
+
+    /* Header */
+    .topbar{background:var(--card);padding:18px 28px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #e6e9ee}
+    .logo{font-weight:700;color:var(--accent);font-size:20px;display:flex;gap:10px;align-items:center}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 14px;border:1px solid #e2e6ef;border-radius:8px}
+    .search button{padding:10px 14px;background:var(--accent);color:white;border:none;border-radius:8px;cursor:pointer}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .top-actions a{color:var(--muted);text-decoration:none}
+    .top-actions a:hover{color:var(--accent)}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+    .breadcrumb{color:var(--muted);margin-bottom:12px}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(20,30,60,0.04)}
+
+    /* Filters */
+    .filters h3{margin:0 0 12px 0}
+    .filter-group{margin-bottom:14px}
+    .filter-group label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+    .filter-group label:hover{background:var(--accent-light)}
+    .filter-group input[type=range]{width:100%}
+
+    /* Products */
+    .products-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .sort-select{padding:8px 10px;border-radius:8px;border:1px solid #e2e6ef}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #eef2f6}
+    .product:hover{box-shadow:0 4px 12px rgba(46, 139, 87, 0.15);}
+    .product .media{height:170px;background:#f2f4f7;display:flex;align-items:center;justify-content:center}
+    .product img{max-width:100%;max-height:100%;object-fit:contain}
+    .product .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .product .title{font-weight:600;font-size:14px}
+    .product .meta{color:var(--muted);font-size:13px}
+    .product .price{font-weight:700; color:var(--accent)}
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 10px;border-radius:8px;cursor:pointer;font-weight: 500;}
+    .btn-outline{background:transparent;border:1px solid #e2e6ef; transition: all 0.2s;}
+    .btn-outline:hover{background:#f0f0f0;}
+    .btn-primary{background:var(--accent);color:white;border:none; transition: all 0.2s;}
+    .btn-primary:hover{background:#226a41}
+
+    /* Pagination */
+    .pagination{display:flex;gap:8px;justify-content:center;margin-top:18px}
+    .page-btn{padding:8px 12px;border-radius:8px;border:1px solid #e6e9ee;background:white;cursor:pointer; transition: all 0.2s;}
+    .page-btn:hover{background:var(--accent-light);border-color:var(--accent)}
+
+    @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo"><i class="fa-solid fa-cow"></i> Kissaanly</div>
+      <div class="search">
+        <input id="q" placeholder="Search cattle feed, brands...">
+        <button onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="top-actions">
+        <a href="#">Sell on Kissaanly</a>
+        <a href="#"><i class="fa-regular fa-heart"></i></a>
+        <a href="#"><i class="fa-regular fa-user"></i></a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="breadcrumb">Home / Products / <strong>Cattle Feed</strong></div>
+
+      <div class="layout">
+        <aside class="filters card">
+          <h3>Filters</h3>
+
+          <div class="filter-group">
+            <label><input type="checkbox" class="filter" value="dairy" checked onchange="filterProducts()"> Dairy Feed</label>
+            <label><input type="checkbox" class="filter" value="fodder" onchange="filterProducts()"> Fodder</label>
+            <label><input type="checkbox" class="filter" value="minerals" onchange="filterProducts()"> Mineral Mix</label>
+          </div>
+
+          <div class="filter-group">
+            <h4 style="margin:0 0 8px 0">Price range</h4>
+            <input id="priceRange" type="range" min="0" max="5000" value="1500" oninput="updatePrice(this.value)">
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">
+              Under ₹ <span id="priceVal">1500</span>
+            </div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="products-top">
+            <div><strong>Cattle Feed</strong> — <span id="productCount">24</span> products</div>
+            <select id="sort" class="sort-select" onchange="renderProducts()">
+              <option value="popular">Most popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+
+          <div id="grid" class="grid"></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+    const PRODUCTS = [
+      {id:101, title:'Amul Dairy Feed — 50 kg', meta:'50 kg', price:1800, vendor:'Amul Agro', img:'https://picsum.photos/seed/cowfeed1/400/300', category:'dairy'},
+      {id:102, title:'Green Fodder Seeds — 1 kg', meta:'1 kg', price:320, vendor:'Vijaya Agri', img:'https://picsum.photos/seed/fodder/400/300', category:'fodder'},
+      {id:103, title:'Mineral Mixture Plus — 5 kg', meta:'5 kg', price:950, vendor:'IndoFarm', img:'https://picsum.photos/seed/mineral/400/300', category:'minerals'},
+      {id:104, title:'Dairy Growth Pellets — 25 kg', meta:'25 kg', price:1200, vendor:'CowBoost', img:'https://picsum.photos/seed/pellets/400/300', category:'dairy'},
+      {id:105, title:'Balanced Fodder Mix — 10 kg', meta:'10 kg', price:650, vendor:'FeedPro', img:'https://picsum.photos/seed/fodder2/400/300', category:'fodder'},
+      {id:106, title:'Protein Rich Mineral — 2 kg', meta:'2 kg', price:480, vendor:'NutriCow', img:'https://picsum.photos/seed/mineral2/400/300', category:'minerals'},
+      {id:107, title:'Silage Additive — 1 L', meta:'1 L', price:300, vendor:'SilageX', img:'https://picsum.photos/seed/silage/400/300', category:'dairy'},
+      {id:108, title:'Green Maize Fodder Seeds — 2 kg', meta:'2 kg', price:550, vendor:'GreenGrow', img:'https://picsum.photos/seed/maizefod/400/300', category:'fodder'},
+      {id:109, title:'Calf Starter Mash — 20 kg', meta:'20 kg', price:1400, vendor:'StartRight', img:'https://picsum.photos/seed/calf/400/300', category:'dairy'},
+      {id:110, title:'Mineral Salt Block', meta:'2 kg', price:250, vendor:'SaltWell', img:'https://picsum.photos/seed/saltblock/400/300', category:'minerals'},
+      {id:111, title:'Hay Conditioner — 1 L', meta:'1 L', price:360, vendor:'HayCare', img:'https://picsum.photos/seed/hay/400/300', category:'fodder'},
+      {id:112, title:'High Energy Feed — 30 kg', meta:'30 kg', price:2200, vendor:'EnergyFeed', img:'https://picsum.photos/seed/energy/400/300', category:'dairy'},
+      {id:113, title:'Leafy Fodder Seeds — 1 kg', meta:'1 kg', price:280, vendor:'VegiFarm', img:'https://picsum.photos/seed/leafy/400/300', category:'fodder'},
+      {id:114, title:'Trace Mineral Mix — 1 kg', meta:'1 kg', price:520, vendor:'MicroMix', img:'https://picsum.photos/seed/trace/400/300', category:'minerals'},
+      {id:115, title:'Organic Cattle Feed — 20 kg', meta:'20 kg', price:1950, vendor:'Organica', img:'https://picsum.photos/seed/organiccattle/400/300', category:'dairy'},
+      {id:116, title:'Silage Seed Mix — 5 kg', meta:'5 kg', price:780, vendor:'SilageSeed', img:'https://picsum.photos/seed/silage2/400/300', category:'fodder'},
+      {id:117, title:'Calf Milk Replacer — 1 L', meta:'1 L', price:420, vendor:'CalfCare', img:'https://picsum.photos/seed/milk/400/300', category:'dairy'},
+      {id:118, title:'Balanced Feed Pellets — 15 kg', meta:'15 kg', price:1250, vendor:'FeedMaster', img:'https://picsum.photos/seed/pellet2/400/300', category:'dairy'},
+      {id:119, title:'Fodder Booster — 1 L', meta:'1 L', price:340, vendor:'BoostAgri', img:'https://picsum.photos/seed/booster/400/300', category:'fodder'},
+      {id:120, title:'Mineral Fortifier — 3 kg', meta:'3 kg', price:690, vendor:'FortiMix', img:'https://picsum.photos/seed/forti/400/300', category:'minerals'},
+      {id:121, title:'Haylage Wrap — roll', meta:'roll', price:1500, vendor:'WrapIt', img:'https://picsum.photos/seed/wrap/400/300', category:'fodder'},
+      {id:122, title:'Protein Concentrate — 10 kg', meta:'10 kg', price:980, vendor:'ProCon', img:'https://picsum.photos/seed/protein/400/300', category:'dairy'},
+      {id:123, title:'Fodder Seed Premium — 3 kg', meta:'3 kg', price:620, vendor:'SeedQuality', img:'https://picsum.photos/seed/premiumfod/400/300', category:'fodder'},
+      {id:124, title:'Mineral Balance Pack — 7 kg', meta:'7 kg', price:1750, vendor:'BalanceCo', img:'https://picsum.photos/seed/balance/400/300', category:'minerals'}
+    ];
+
+    let perPage = 12, currentPage = 1, filtered = PRODUCTS.slice();
+
+    function updatePrice(v){ document.getElementById('priceVal').textContent=v; filterProducts(); }
+    function doSearch(){ filterProducts(); }
+
+    function filterProducts(){
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const maxPrice = parseInt(document.getElementById('priceRange').value,10);
+      const checkedCategories = Array.from(document.querySelectorAll('.filter:checked')).map(cb => cb.value);
+
+      filtered = PRODUCTS.filter(p =>
+        (!q || p.title.toLowerCase().includes(q) || p.vendor.toLowerCase().includes(q))
+        && p.price <= maxPrice
+        && (checkedCategories.length === 0 || checkedCategories.includes(p.category))
+      );
+
+      document.getElementById('productCount').textContent = filtered.length;
+      currentPage = 1;
+      renderProducts();
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const sort = document.getElementById('sort').value;
+      let items = filtered.slice();
+      if(sort==='price-asc') items.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') items.sort((a,b)=>b.price-a.price);
+
+      const start = (currentPage-1)*perPage;
+      const pageItems = items.slice(start,start+perPage);
+
+      pageItems.forEach(p=>{
+        const el = document.createElement('article');
+        el.className='product card';
+        el.innerHTML=`
+          <div class="media"><img src="${p.img}" alt="${p.title}" loading="lazy"></div>
+          <div class="body">
+            <div class="title">${p.title}</div>
+            <div class="meta">${p.meta} • <small>${p.vendor}</small></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="price">₹ ${p.price}</div>
+              <div class="actions">
+                <button class="btn btn-primary" onclick="addToCart(${p.id})">Add</button>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+      renderPagination(items.length);
+    }
+
+    function renderPagination(total){
+      const pages = Math.ceil(total/perPage);
+      const el = document.getElementById('pagination');
+      el.innerHTML='';
+      for(let i=1;i<=pages;i++){
+        const b=document.createElement('button');
+        b.className='page-btn';
+        b.textContent=i;
+        if(i===currentPage) b.style.background='var(--accent-light)';
+        b.onclick=()=>{currentPage=i;renderProducts();}
+        el.appendChild(b);
+      }
+    }
+
+    function viewProduct(id){
+      window.location.href = `product-${id}.html`;
+    }
+
+    // Initial render
+    filterProducts();
+  </script>
+  <script>
+function addToCart(id){
+    fetch(`/cart/add/${id}`, {
+        method: "POST"
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert("Added to cart!");
+    })
+    .catch(err => console.error("Error adding to cart:", err));
+}
+</script>
+
+  </body>
+</html>

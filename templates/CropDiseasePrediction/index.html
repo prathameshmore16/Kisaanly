@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crop Disease Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cdd_style.css') }}" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header class="topbar small">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div>
+        <h1>Crop Disease Detector</h1>
+        <p class="tag">Upload a leaf image to detect disease</p>
+      </div>
+    </div>
+    <a href="/" class="home-btn">🏠 Home</a>
+  </header>
+
+  <main class="container">
+    <section class="upload-card">
+      <div id="error-msg" class="alert error" style="display:none;"></div>
+
+      <form id="predict-form" enctype="multipart/form-data" class="upload-form">
+        <label class="drop-area">
+          <input type="file" id="file-input" name="file" accept="image/*" required>
+          <div class="drop-content">
+            <h2>Drag & Drop / Click to upload</h2>
+            <p>Upload a clear leaf image (JPG or PNG)</p>
+            <button type="button" class="choose upload-btn" onclick="document.querySelector('#file-input').click()">Choose Image</button>
+          </div>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="predict-btn">Predict Disease</button>
+          <button type="button" class="clear-btn" onclick="clearResult()">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Result Section -->
+    <section id="result-section" class="result-card" style="display:none;">
+      <img id="result-img" src="" alt="Uploaded leaf" class="result-img">
+      <div class="result-text">
+        <h2 id="result-prediction"></h2>
+        
+        <!-- ⭐ NEW LINE ADDED -->
+        <p class="model-acc" id="result-accuracy"></p>
+
+        <!-- Existing line -->
+        <p class="confidence" id="result-confidence"></p>
+
+        <h3>About this disease</h3>
+        <p id="result-description"></p>
+
+        <h3>Remedies</h3>
+        <p id="result-remedy"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot small">
+    <p>Made with 🌱 • Kissanaly</p>
+  </footer>
+
+  <!-- AJAX Script -->
+  <script>
+    $("#predict-form").on("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      $("#error-msg").hide();
+      $("#result-section").hide();
+
+      $.ajax({
+        url: "/predict",
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function(response) {
+          if (response.error) {
+            $("#error-msg").text(response.error).show();
+          } else {
+            $("#result-img").attr("src", response.img_path);
+            $("#result-prediction").text(response.prediction);
+
+            // ⭐ SHOW MODEL ACCURACY
+            $("#result-accuracy").text("Model Accuracy: " + response.model_accuracy + "%");
+
+            // Existing confidence line
+            $("#result-confidence").text("Confidence: " + response.confidence + "%");
+
+            $("#result-description").text(response.description);
+            $("#result-remedy").text(response.remedy);
+            $("#result-section").fadeIn();
+          }
+        },
+        error: function() {
+          $("#error-msg").text("An unexpected error occurred.").show();
+        }
+      });
+    });
+
+    function clearResult() {
+      $("#file-input").val("");
+      $("#result-section").hide();
+      $("#error-msg").hide();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plantix — Seeds</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+    :root {
+      --bg:#f6f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      /* Using consistent green accent color */
+      --accent:#2e8b57;
+      --accent-light: #e6f7ef;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111}
+
+    /* Header */
+    .topbar{background:var(--card);padding:18px 28px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #e6e9ee}
+    .logo{font-weight:700;color:var(--accent);font-size:20px;display:flex;gap:10px;align-items:center}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 14px;border:1px solid #e2e6ef;border-radius:8px}
+    .search button{padding:10px 14px;background:var(--accent);color:white;border:none;border-radius:8px;cursor:pointer}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .top-actions a{color:var(--muted);text-decoration:none}
+    .top-actions a:hover{color:var(--accent)}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+    .breadcrumb{color:var(--muted);margin-bottom:12px}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(20,30,60,0.04)}
+
+    /* Filters */
+    .filters h3{margin:0 0 12px 0}
+    .filter-group{margin-bottom:14px}
+    /* Added hover state for filter labels */
+    .filter-group label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+    .filter-group label:hover{background:var(--accent-light)}
+    .filter-group input[type=range]{width:100%}
+
+    /* Products */
+    .products-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .sort-select{padding:8px 10px;border-radius:8px;border:1px solid #e2e6ef}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #eef2f6}
+    .product:hover{box-shadow:0 4px 12px rgba(46, 139, 87, 0.15);}
+    .product .media{height:170px;background:#f2f4f7;display:flex;align-items:center;justify-content:center}
+    .product img{max-width:100%;max-height:100%;object-fit:contain}
+    .product .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .product .title{font-weight:600;font-size:14px}
+    .product .meta{color:var(--muted);font-size:13px}
+    .product .price{font-weight:700; color:var(--accent)}
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 10px;border-radius:8px;cursor:pointer;font-weight: 500;}
+    .btn-outline{background:transparent;border:1px solid #e2e6ef; transition: all 0.2s;}
+    .btn-outline:hover{background:#f0f0f0;}
+    .btn-primary{background:var(--accent);color:white;border:none; transition: all 0.2s;}
+    .btn-primary:hover{background:#226a41}
+
+    /* Pagination */
+    .pagination{display:flex;gap:8px;justify-content:center;margin-top:18px}
+    .page-btn{padding:8px 12px;border-radius:8px;border:1px solid #e6e9ee;background:white;cursor:pointer; transition: all 0.2s;}
+    .page-btn:hover{background:var(--accent-light);border-color:var(--accent)}
+
+    @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo"><i
+          class="fa-solid fa-seedling"></i>Kissaanly</div>
+      <div class="search">
+        <input id="q" placeholder="Search seeds, brands, varieties...">
+        <button onclick="doSearch()"><i
+            class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="top-actions">
+    <a href="#">Sell on Kissaanly</a>
+    <a href="#"><i class="fa-regular fa-heart"></i></a>
+
+    <!-- NEW CART ICON -->
+    <a href="/cart" style="position:relative;">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount"
+              style="position:absolute; top:-5px; right:-10px;
+                     background:#2e8b57; color:white; 
+                     padding:2px 6px; border-radius:50%;
+                     font-size:11px;">0</span>
+    </a>
+
+    <a href="#"><i class="fa-regular fa-user"></i></a>
+</div>
+
+    </header>
+
+    <main class="container">
+      <div class="breadcrumb">Home / Products /
+        <strong>Seeds</strong></div>
+
+      <div class="layout">
+        <aside class="filters card">
+          <h3>Filters</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" class="filter"
+                value="vegetable" checked onchange="filterProducts()"> Vegetable</label>
+            <label><input type="checkbox" class="filter"
+                value="fruit" onchange="filterProducts()"> Fruit</label>
+            <label><input type="checkbox" class="filter"
+                value="cereal" onchange="filterProducts()"> Cereal</label>
+          </div>
+          <div class="filter-group">
+            <h4 style="margin:0 0 8px 0">Price range</h4>
+            <input id="priceRange" type="range" min="0" max="2000"
+              value="800" oninput="updatePrice(this.value)">
+            <div
+              style="font-size:13px;color:var(--muted);margin-top:6px">
+              Under ₹ <span id="priceVal">800</span>
+            </div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="products-top">
+            <div><strong>Seeds</strong> — <span id="productCount">124</span> products</div>
+            <select id="sort" class="sort-select"
+              onchange="renderProducts()">
+              <option value="popular">Most popular</option>
+              <option value="price-asc">Price: Low to
+                High</option>
+              <option value="price-desc">Price: High to
+                Low</option>
+            </select>
+          </div>
+
+          <div id="grid" class="grid"></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+    const PRODUCTS = [
+      {id:1, title:'Tomato Seeds — Hybrid', meta:'500 g', price:120, vendor:'GreenFarm', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRliEStsyXzHHVs8lChW6Xr2U5SOUMykA8j5II917BQmmV8kAQ1Rnetn0fE-MVz3RwsqLyTwqD-d38_L857uMtLXqL2Hpl_s9WC1TBcmCw&usqp=CAc', category: 'vegetable'},
+      {id:2, title:'Corn Seeds — Sweet', meta:'1 kg', price:220, vendor:'AgroCo', img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQLPKb2rro__toaWgh-CVs6zczbFPu5Ug9fG3W_LNkz35-LwQMtLXb2S-M0G4CO9s4B_gJZXbrzJm5v3Y6KKR7rZSugn3obe0h9Zm6oN584', category: 'cereal'},
+      {id:3, title:'Okra (Ladyfinger) Seeds', meta:'250 g', price:90, vendor:'SeedMart', img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSfduT1XPvoDAhYVdht4O3I8lRYqaUZzJqYr5NRAMXGO9nlUsf--eg-n0x0jQ_2rstDOW_qvtnGnKyfSMMfNKJE-XssEokZt3BG4Nt2Up8uvoj5BcQiqEDEYg&usqp=CAc', category: 'vegetable'},
+      {id:4, title:'Sunflower Seeds — Oil', meta:'1 kg', price:300, vendor:'SunGrow', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQYFDHLkvyNCsBVi-22unhFDBIja94YtAyKdlXzeNyWVMtZRCydHGNI22KOeq722APJTWDZod4fXXlr5DnJPqK00asn06fMU1XoT5SdWX8-', category: 'cereal'},
+      {id:5, title:'Chili Seeds — Hot', meta:'50 g', price:60, vendor:'SpiceSeed', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQvcj3T0wNwOAEbRV4GRC2_7iyoJbgxYRNLiJWlXCkkdQ-PHYkYU3Qr9hILfp5VmUsb3AJGjpRs9O6827mn7sCv-CP2eQtkc7RF7RlTT27V&usqp=CAc', category: 'vegetable'},
+      {id:6, title:'Wheat Seeds — Best Yield', meta:'5 kg', price:850, vendor:'GrainPro', img:'https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS_fHUlVg4Adb5Pg1_TZxmVm_gbT8-lVOm2cIeiJ1urZ2JizOT9tyW_m82xPikCDyp0WKpW6ausa0vEfjMPMjhyyQ3_Srri-w', category: 'cereal'},
+      {id:7, title:'Rice Seeds — Sona Masuri', meta:'2 kg', price:420, vendor:'PaddyPlus', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRb7IFFLF986ewurRD9KZ_TAaByWAeZsQwfaFJVhn9yruH_DeKnVQvqPZOt4UdyMgELoGHnC9PGWF7aRYs-As-eYst7S7khvF7ktKv7GM4', category: 'cereal'},
+      {id:8, title:'Cucumber Seeds — Crisp', meta:'100 g', price:140, vendor:'VegiGrow', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQL_6u3uG0as4cRsFsITS-VQ7Og1Loo2jO07Uu4yIpxYTTDVqR9nPYgirJMEki92pjp4UuaxgU_3yOxgDRRBKin4gJ5nzUzYpkUt3RPY3g89Q10-s-sBzNMwg&usqp=CAc', category: 'vegetable'},
+      {id:9, title:'Brinjal (Eggplant) Seeds', meta:'100 g', price:110, vendor:'SeedMart', img:'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRYf50iDqcxAFXaH43yRBRolG0JYptFh1LjwYM0MdRPHRlJUzjZK5d5Y61KkwPMEaxhpKnogSbJXszqYpF7AYC5N8UR59yLuod6N9ys3G4&usqp=CAc', category: 'vegetable'},
+      {id:10, title:'Spinach Seeds — Quick Grow', meta:'50 g', price:45, vendor:'Leafy', img:'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTua8_OidGcCfSyhGd3eS3qQPwwdZ8umcGCHjsQCgX1m7Wb0gXx9fyhI3PY6e9Rv_l3F24Xs5Vvea_QfcJyP8TRGLt9SUa7q1G6o1_IYbcS&usqp=CAc', category: 'vegetable'},
+      {id:11, title:'Apple Seeds — Mini', meta:'5 g', price:1800, vendor:'FruitCo', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSCby8w6vmBrvLTfy3LAqdoBS4qchR2BX4mKGeEOkOUymg_NLQlaWZX-qQEqeOH2yunXASOL3iOvJBssQcm5WzxX37F5G3D', category: 'fruit'},
+      {id:12, title:'Orange Seeds — Citrus', meta:'10 g', price:1500, vendor:'CitrusFarm', img:'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRbG6UQNeQ762eAI1bTDT4oo9x_cIFfujmspVnE3XLfvxGtSoLxbl-YHPwVPbOQnb6tj4nf2qYh4qHnme7xym7_bb_NRloRe-EKAMXxnF4I7xwyyg7w_yst', category: 'fruit'}
+    ];
+
+    let perPage = 12, currentPage = 1, filtered = PRODUCTS.slice();
+
+    function updatePrice(v){ document.getElementById('priceVal').textContent=v; filterProducts(); }
+    function doSearch(){ filterProducts(); }
+
+    function filterProducts(){
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const maxPrice = parseInt(document.getElementById('priceRange').value,10);
+      const checkedCategories = Array.from(document.querySelectorAll('.filter:checked')).map(cb => cb.value);
+
+      filtered = PRODUCTS.filter(p =>
+        (!q || p.title.toLowerCase().includes(q) || p.vendor.toLowerCase().includes(q))
+        && p.price <= maxPrice
+        && (checkedCategories.length === 0 || checkedCategories.includes(p.category))
+      );
+      
+      document.getElementById('productCount').textContent = filtered.length;
+      currentPage = 1;
+      renderProducts();
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const sort = document.getElementById('sort').value;
+      let items = filtered.slice();
+      if(sort==='price-asc') items.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') items.sort((a,b)=>b.price-a.price);
+      // 'popular' (default) uses original array order
+
+      const start = (currentPage-1)*perPage;
+      const pageItems = items.slice(start,start+perPage);
+
+      pageItems.forEach(p=>{
+        const el = document.createElement('article');
+        el.className='product card';
+        el.innerHTML=`
+          <div class="media"><img src="${p.img}" alt="${p.title}" loading="lazy"></div>
+          <div class="body">
+            <div class="title">${p.title}</div>
+            <div class="meta">${p.meta} • <small>${p.vendor}</small></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="price">₹ ${p.price}</div>
+              <div class="actions">
+            
+                <button class="btn btn-primary" onclick="addToCart(${p.id})">Add</button>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+      renderPagination(items.length);
+    }
+
+    function renderPagination(total){
+      const pages = Math.ceil(total/perPage);
+      const el = document.getElementById('pagination');
+      el.innerHTML='';
+      for(let i=1;i<=pages;i++){
+        const b=document.createElement('button');
+        b.className='page-btn';
+        b.textContent=i;
+        // Updated active page background to light green
+        if(i===currentPage) b.style.background='var(--accent-light)';
+        b.onclick=()=>{currentPage=i;renderProducts();}
+        el.appendChild(b);
+      }
+    }
+
+    function viewProduct(id){
+      // redirect to product details page (placeholder)
+      window.location.href = `product-${id}.html`;
+    }
+
+   
+    
+    // Initial call to set up the page correctly
+    filterProducts();
+  </script>
+  <script>
+function addToCart(id) {
+
+    // Disable button temporarily
+    const btn = event.target;
+    btn.disabled = true;
+    btn.textContent = "Adding...";
+
+    fetch(`/cart/add/${id}`, {
+        method: "POST",
+        credentials: "same-origin"  // ensures session cookie is sent
+    })
+    .then(res => res.json())
+    .then(data => {
+        // Restore button state
+        btn.disabled = false;
+        btn.textContent = "Add";
+
+        // Simple toast message instead of alert
+        showToast("Item added to cart!");
+        updateCartCount();
+    })
+    .catch(err => {
+        console.error("Add to cart error:", err);
+        btn.disabled = false;
+        btn.textContent = "Add";
+        showToast("Error adding to cart!");
+    });
+}
+
+
+// Simple toast function
+function showToast(msg) {
+    let toast = document.createElement("div");
+    toast.textContent = msg;
+    toast.style.position = "fixed";
+    toast.style.bottom = "20px";
+    toast.style.right = "20px";
+    toast.style.background = "#2e8b57";
+    toast.style.color = "white";
+    toast.style.padding = "10px 16px";
+    toast.style.borderRadius = "8px";
+    toast.style.boxShadow = "0 4px 10px rgba(0,0,0,0.2)";
+    toast.style.zIndex = "1000";
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "0.5s";
+    }, 1200);
+
+    setTimeout(() => toast.remove(), 1800);
+}
+</script>
+<script>
+function updateCartCount() {
+    fetch("/cart/data")
+        .then(res => res.json())
+        .then(cartItems => {
+            const count = cartItems.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById("cartCount").textContent = count;
+        });
+}
+
+// Load initial cart count on page load
+updateCartCount();
+</script>
+
+
+  </body>
+</html>

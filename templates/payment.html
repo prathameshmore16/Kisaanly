@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment — Kisaanly</title>
+    <style>
+        body { font-family: Poppins, sans-serif; background:#eef2f3; padding:30px; }
+        .box {
+            max-width:450px; margin:auto; background:white; padding:25px;
+            border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,0.10);
+        }
+        h2 { margin-top:0; text-align:center; color:#2e8b57; }
+        .amount {
+            font-size:26px; font-weight:700; text-align:center;
+            margin:10px 0 25px 0; color:#2e8b57;
+        }
+
+        .tabs { display:flex; gap:10px; margin-bottom:20px; }
+        .tab {
+            flex:1; padding:10px; border-radius:8px; text-align:center;
+            background:#f3f3f3; cursor:pointer; font-weight:600;
+        }
+        .tab.active { background:#2e8b57; color:white; }
+
+        .method-box { display:none; }
+        .method-box.active { display:block; }
+
+        input {
+            width:100%; padding:10px; margin-bottom:12px;
+            border:1px solid #ddd; border-radius:8px;
+        }
+        button {
+            width:100%; padding:12px; background:#2e8b57; color:white;
+            border:none; border-radius:8px; cursor:pointer; font-size:16px;
+        }
+        button:hover { background:#276c49; }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Payment Gateway</h2>
+    <div class="amount" id="amount">₹0</div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('card', this)">Card</div>
+        <div class="tab" onclick="showTab('upi', this)">UPI</div>
+        <div class="tab" onclick="showTab('net', this)">Netbanking</div>
+    </div>
+
+    <!-- CARD PAYMENT -->
+    <div id="card" class="method-box active">
+        <input placeholder="Card Number (16 digits)">
+        <input placeholder="Name on Card">
+        <input placeholder="Expiry (MM/YY)">
+        <input placeholder="CVV">
+        <button onclick="window.location.href='/otp'" class="pay-btn">
+    Continue Payment →
+</button>
+
+    </div>
+
+    <!-- UPI PAYMENT -->
+    <div id="upi" class="method-box">
+        <input placeholder="Enter UPI ID (e.g. name@upi)">
+        <button onclick="pay()">Pay ₹</button>
+    </div>
+
+    <!-- NET BANKING -->
+    <div id="net" class="method-box">
+        <select style="width:100%;padding:10px;border-radius:8px;">
+            <option>SBI</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Bank of Baroda</option>
+            <option>Axis Bank</option>
+        </select>
+        <button onclick="pay()">Pay Securely</button>
+    </div>
+</div>
+
+<script>
+    // Load stored amount
+    const amt = sessionStorage.getItem("pay_amount") || 0;
+    document.getElementById("amount").textContent = "₹" + amt;
+
+    function showTab(id, el){
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        el.classList.add("active");
+
+        document.querySelectorAll(".method-box").forEach(b => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    function pay(){
+        // Fake 2 second processing
+        window.location.href = "/otp";
+    }
+</script>
+
+</body>
+</html>
